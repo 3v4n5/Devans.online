@@ -326,6 +326,7 @@
     root.setAttribute('aria-label', 'Demostración interactiva con datos de ejemplo');
     var stage = $('.stage', root), slot = $('.slot', root), cur = $('.cur', root);
     var demo = b(slot), pl = Player(stage, cur, demo), started = false;
+    root._st = function () { return started; }; root._go = function () { started = true; pl.play(); };
     var rp = $('.replay', root);
     if (reduce) { rp.hidden = true; return; }
     rp.addEventListener('click', function () { pl.play(); });
@@ -337,6 +338,18 @@
     }
   }
 
-  function boot() { $$('.demo[data-demo]').forEach(init); }
+  function hero() {
+    var box = document.querySelector('.hdemo'); if (!box) return;
+    var tabs = $$('.hd-tabs button', box), panels = $$('.demo', box);
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var k = t.dataset.k, shown;
+        tabs.forEach(function (x) { var on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+        panels.forEach(function (p) { var on = p.getAttribute('data-demo') === k; p.hidden = !on; if (on) shown = p; });
+        if (shown && shown._st && shown._st() && !reduce) setTimeout(shown._go, 120);
+      });
+    });
+  }
+  function boot() { $$('.demo[data-demo]').forEach(init); hero(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

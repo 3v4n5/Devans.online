@@ -331,3 +331,7 @@ body.open .drawer{transform:none}body.open .drawer-bg{opacity:1;pointer-events:a
 .advt{display:flex;flex-direction:column;min-width:0}
 .advt b{font-size:12px;line-height:1.2;white-space:nowrap}
 @media (max-width:520px){.advt small{display:none}.adv{padding-right:8px}.bn small{font-size:11px}}
+.hdemo{min-width:0}
+.hd-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.hd-tabs .chipb{flex:1 1 auto;justify-content:center}
+.hdemo .demo[hidden]{display:none}
