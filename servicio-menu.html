@@ -1,66 +1,45 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Menú digital y pedidos · Devans</title>
-<meta name="description" content="Plataformas web para pequeños negocios: catálogo, menú digital, agenda y órdenes de servicio, con panel de autogestión. Cali, Colombia.">
+<meta name="description" content="Para restaurantes, cafeterías y negocios de comida. Cambia el menú del día en segundos y recibe los pedidos directo, sin pagar comisión por cada uno.">
+<meta name="theme-color" content="#0A0E13">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>html{scroll-behavior:smooth}body{margin:0;background:#0A0E13}a{color:#9AA7B5;text-decoration:none}a:hover{color:#E8EDF3}</style>
+<script>try{var t=localStorage.getItem('devans-theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');}catch(e){}</script>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div style="background:#0A0E13;color:#E8EDF3;font-family:'Inter',system-ui,sans-serif;line-height:1.6;min-height:100%">
-
-<header style="max-width:1200px;margin:0 auto;padding:22px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
-<a href="index.html" style="display:flex;align-items:center;gap:10px;color:#E8EDF3;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px"><img src="logo.svg" alt="Devans" width="34" height="34" style="display:block;border-radius:9px">Devans</a>
-<nav style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px"><a href="index.html">← Inicio</a><a href="servicio-catalogo.html">Catálogo</a><a href="servicio-agenda.html">Agenda</a></nav>
-<a href="index.html" style="background:#5EEAD4;color:#04211C;font-weight:600;font-size:15px;padding:11px 20px;border-radius:10px">Hablemos</a>
-</header>
-<section style="max-width:1200px;margin:0 auto;padding:0 32px 8px">
-<figure style="margin:0;position:relative;border-radius:20px;overflow:hidden;border:1px solid #1F2937">
-<img src="https://images.unsplash.com/photo-1763867641258-c8ea40860f7c?auto=format&fit=crop&w=1600&q=75" alt="Carta de restaurante sobre una mesa de madera" style="display:block;width:100%;height:clamp(200px,28vw,360px);object-fit:cover;filter:saturate(.9) brightness(.85)">
-<figcaption style="position:absolute;right:14px;bottom:10px;font-size:12px;color:#E8EDF3;background:rgba(10,14,19,.7);padding:4px 10px;border-radius:999px">Foto: <a href="https://unsplash.com/@neonwangphotography?utm_source=devans&utm_medium=referral" style="color:#E8EDF3;text-decoration:underline">Neon Wang</a> en <a href="https://unsplash.com/photos/j-9yoFAMCnQ?utm_source=devans&utm_medium=referral" style="color:#E8EDF3;text-decoration:underline">Unsplash</a></figcaption>
-</figure>
-</section>
-
-<section style="max-width:1200px;margin:0 auto;padding:64px 32px 80px;display:flex;flex-wrap:wrap;align-items:center;gap:56px">
-<div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:22px">
-<span style="align-self:flex-start;font-size:12px;padding:4px 10px;border-radius:999px;background:#1B2430;color:#9AA7B5;font-weight:600">En desarrollo</span>
-<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-0.035em">Tu carta en el celular, con pedidos a tu WhatsApp.</h1>
-<p style="margin:0;font-size:19px;color:#9AA7B5;max-width:520px">Para restaurantes, cafeterías y negocios de comida. Cambia el menú del día en segundos y recibe los pedidos directo, sin pagar comisión por cada uno.</p>
-<div style="display:flex;flex-wrap:wrap;gap:14px"><a href="index.html" style="background:#5EEAD4;color:#04211C;font-weight:600;padding:15px 26px;border-radius:12px">Quiero ser piloto</a><a href="index.html#plataforma" style="border:1px solid #2A3544;color:#E8EDF3;padding:15px 26px;border-radius:12px;font-weight:500">Ver el panel</a></div>
-</div>
-<div style="flex:0 1 340px;min-width:0;margin:0 auto;background:#121821;border:1px solid #1F2937;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:'Space Grotesk',sans-serif;font-size:18px">Mi restaurante</b><span style="font-size:13px;color:#5EEAD4">Abierto</span></div>
-<div style="display:flex;gap:8px;font-size:13px"><span style="padding:6px 12px;border-radius:999px;background:#5EEAD4;color:#04211C;font-weight:600">Del día</span><span style="padding:6px 12px;border-radius:999px;border:1px solid #2A3544">Bebidas</span><span style="padding:6px 12px;border-radius:999px;border:1px solid #2A3544">Postres</span></div>
-<div style="display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:#0F1620;border:1px solid #1F2937;font-size:15px"><span>Plato 01</span><span style="color:#9AA7B5">[Precio]</span></div>
-<div style="display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:#0F1620;border:1px solid #1F2937;font-size:15px"><span>Plato 02</span><span style="color:#9AA7B5">[Precio]</span></div>
-<div style="display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:#0F1620;border:1px solid #1F2937;font-size:15px"><span>Plato 03</span><span style="color:#9AA7B5">[Precio]</span></div>
-<div style="margin-top:4px;text-align:center;background:#5EEAD4;color:#04211C;font-weight:600;padding:14px;border-radius:12px">Pedir por WhatsApp</div>
-</div>
-</section>
-
-<section style="max-width:1200px;margin:0 auto;padding:0 32px 72px;display:flex;flex-direction:column;gap:32px">
-<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,3.6vw,38px);letter-spacing:-0.03em">Qué incluye</h2>
-<div style="display:flex;flex-wrap:wrap;gap:20px">
-<div style="flex:1 1 240px;min-width:0;background:#121821;border:1px solid #1F2937;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:19px">Código QR dinámico</h3><p style="margin:0;color:#9AA7B5;font-size:15px">Imprímelo una vez. Si cambias un precio o un plato, el cambio se ve al instante.</p></div>
-<div style="flex:1 1 240px;min-width:0;background:#121821;border:1px solid #1F2937;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:19px">Menú del día</h3><p style="margin:0;color:#9AA7B5;font-size:15px">Edita el menú diario desde el celular y marca lo que se agotó.</p></div>
-<div style="flex:1 1 240px;min-width:0;background:#121821;border:1px solid #1F2937;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:19px">Pedidos a WhatsApp</h3><p style="margin:0;color:#9AA7B5;font-size:15px">El pedido llega armado a tu chat, sin intermediarios ni comisión por pedido.</p></div>
-<div style="flex:1 1 240px;min-width:0;background:#121821;border:1px solid #1F2937;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:19px">Tu marca</h3><p style="margin:0;color:#9AA7B5;font-size:15px">Logo, colores e imagen principal propios, con tu subdominio o dominio.</p></div>
-</div>
-</section>
-
-<section style="max-width:1200px;margin:0 auto;padding:0 32px 88px">
-<div style="background:#121821;border:1px solid #1F2937;border-radius:20px;padding:44px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
-<div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3.2vw,34px);letter-spacing:-0.03em">Busco restaurantes para el piloto.</h2><p style="margin:0;color:#9AA7B5;font-size:17px">Lo construyo contigo, con tu menú real, y lo ajusto según cómo trabaja tu cocina.</p></div>
-<a href="index.html" style="background:#5EEAD4;color:#04211C;font-weight:600;padding:15px 26px;border-radius:12px">Escríbeme →</a>
-</div>
-</section>
-
-<footer style="border-top:1px solid #151C26"><div style="max-width:1200px;margin:0 auto;padding:26px 32px;font-size:14px;color:#9AA7B5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px"><span>© 2026 Devans · Cali, Colombia</span><a href="index.html">Volver al inicio</a></div></footer>
-</div>
-
-</body>
-</html>
+<header class="hdr"><div class="wrap">
+<a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span>Devans</span></a>
+<nav class="nav" aria-label="Principal"><a class="l" href="index.html#servicios">Servicios</a><a class="l" href="index.html#plataforma">Plataforma</a><a class="l" href="index.html#proceso">Proceso</a><a class="l" href="https://perfil.devans.online">Perfil</a></nav>
+<div class="tools">
+<button class="iconbtn" data-theme-toggle aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<a class="btn btn-primary hide-m" href="#contacto">Hablemos</a>
+<button class="iconbtn burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div></header>
+<div class="drawer-bg" data-close></div>
+<aside class="drawer" id="drawer" aria-label="Menú">
+<div class="top"><a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32"><span>Devans</span></a><button class="iconbtn" data-close aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<a class="l" href="index.html#servicios" data-close>Servicios</a><a class="l" href="index.html#plataforma" data-close>Plataforma</a><a class="l" href="index.html#proceso" data-close>Proceso</a><a class="l" href="https://perfil.devans.online" data-close>Perfil</a>
+<a class="btn btn-primary" href="#contacto" data-close>Hablemos</a>
+<div class="foot">Cali, Colombia</div>
+</aside>
+<main>
+<section class="sh hero"><div class="wrap"><div>
+<a class="crumb" href="index.html#servicios">← Todos los servicios</a><br>
+<span class="badge mute">En desarrollo</span>
+<h1>Tu carta en el celular, con pedidos a tu WhatsApp.</h1><p class="lede">Para restaurantes, cafeterías y negocios de comida. Cambia el menú del día en segundos y recibe los pedidos directo, sin pagar comisión por cada uno.</p>
+<div class="cta"><a class="btn btn-primary" href="#contacto">Quiero ser piloto</a><a class="btn btn-ghost" href="index.html#plataforma">Ver la plataforma</a></div></div>
+<div class="mock reveal"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>tu-restaurante.devans.online</span><span></span></div><div class="body"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:Space Grotesk;font-size:18px">Mi restaurante</b><span class="tag ok">Abierto</span></div><div style="display:flex;gap:8px"><span class="tag ok">Del día</span><span class="tag dr">Bebidas</span><span class="tag dr">Postres</span></div><div class="row"><span>Plato 01</span><span class="fine">[Precio]</span></div><div class="row"><span>Plato 02</span><span class="fine">[Precio]</span></div><div class="row"><span>Plato 03</span><span class="fine">[Precio]</span></div><div class="btn btn-primary" style="justify-content:center">Pedir por WhatsApp</div></div></div></div></section>
+<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="banner reveal"><img src="https://images.unsplash.com/photo-1763867641258-c8ea40860f7c?auto=format&fit=crop&w=1600&q=75" alt="Carta de restaurante sobre una mesa de madera"><span class="credit">Foto: <a href="https://unsplash.com/@neonwangphotography?utm_source=devans&utm_medium=referral">Neon Wang</a> en <a href="https://unsplash.com/photos/j-9yoFAMCnQ?utm_source=devans&utm_medium=referral">Unsplash</a></span></div>
+<div class="head"><span class="eyebrow">Qué incluye</span><h2>Lo esencial, bien resuelto.</h2></div>
+<div class="inc"><div class="f reveal"><h3>Código QR dinámico</h3><p>Imprímelo una vez. Si cambias un precio o un plato, el cambio se ve al instante.</p></div><div class="f reveal"><h3>Menú del día</h3><p>Edita el menú diario desde el celular y marca lo que se agotó.</p></div><div class="f reveal"><h3>Pedidos a WhatsApp</h3><p>El pedido llega armado a tu chat, sin intermediarios ni comisión por pedido.</p></div><div class="f reveal"><h3>Tu marca</h3><p>Logo, colores e imagen principal propios, con tu subdominio o dominio.</p></div></div></div></section>
+<div style="height:84px"></div>
+<section class="wrap" id="contacto" style="padding-top:12px"><div class="band reveal"><div><h2>Busco restaurantes para el piloto.</h2><p>Lo construyo contigo, con tu menú real, y lo ajusto según cómo trabaja tu cocina.</p></div><div class="acts"><a class="btn btn-primary" href="https://wa.me/573127921501">Escríbeme por WhatsApp</a><a class="mail" href="mailto:evananyta@hotmail.com">evananyta@hotmail.com</a></div></div></section>
+</main><footer class="foot"><div class="wrap"><span>© 2026 Devans · Evans R. Mondragon · Cali, Valle del Cauca</span><span class="ln"><a href="https://perfil.devans.online">Perfil</a><a href="https://github.com/3v4n5">GitHub</a><a href="https://www.linkedin.com/in/evans-ricardo-mondragon-perez-7ba05b208">LinkedIn</a></span></div></footer>
+<script src="app.js"></script>
+</body></html>
