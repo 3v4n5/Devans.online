@@ -264,3 +264,57 @@ body.open .drawer{transform:none}body.open .drawer-bg{opacity:1;pointer-events:a
 @media (prefers-reduced-motion:reduce){.demo *{animation:none!important;transition:none!important}}
 .big .car{max-height:150px;margin:0 auto}
 .ph-h b{white-space:nowrap}
+/* realismo: fotos, status bar, portada, WhatsApp */
+.sbar{position:absolute;top:0;left:0;right:0;height:28px;display:flex;justify-content:space-between;align-items:center;padding:4px 22px 0 24px;font:600 12px Inter,sans-serif;color:var(--text);z-index:3;pointer-events:none}
+.sico{display:flex;gap:5px;align-items:center}
+.screen{padding-top:34px}
+.cover{position:relative;height:96px;border-radius:14px;overflow:hidden;flex:none;background:linear-gradient(135deg,#3b2f26,#7a5a3a)}
+.cover.sm{height:62px}
+.cover .cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;padding:8px 12px;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.05) 70%)}
+.cov b{font:600 15px 'Space Grotesk',sans-serif}
+.cov span{font-size:11.5px;opacity:.9;display:flex;align-items:center;gap:5px}
+.dot{width:7px;height:7px;border-radius:50%;background:#34d399;display:inline-block}
+.demo .row.item{display:flex;align-items:center;gap:10px;padding:7px 8px}
+.thumb{width:48px;height:48px;border-radius:10px;object-fit:cover;flex:none;background:var(--surface2)}
+.meta{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.meta b{font-size:13.5px}
+.meta .d{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .pz{font-weight:700;color:var(--accent-text);font-size:13px}
+.demo .hov{transform:scale(.97);transition:transform .15s}
+.wa-h{display:flex;align-items:center;gap:10px;background:#0b6b5b;color:#fff;margin:-34px -14px 0;padding:36px 14px 10px}
+.wa-h small{display:block;font-size:11px;opacity:.8}
+.wa-av{width:34px;height:34px;border-radius:50%;overflow:hidden;background:#cfe;flex:none;display:block}
+.wa-av img{width:100%;height:100%;object-fit:cover}
+.wa-body{display:flex;flex-direction:column;gap:8px;flex:1;padding-top:6px}
+.hr{display:block;text-align:right;font-size:10px;opacity:.55;margin-top:3px}
+.typing{display:flex;gap:4px;align-items:center;padding:12px 14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:ty 1s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.demo .row.slotr{display:flex;align-items:center;gap:10px;padding:6px 10px}
+.slotr .tm{width:38px;flex:none}
+.slotr .who{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px}
+.av{width:28px;height:28px;border-radius:50%;overflow:hidden;flex:none;background:var(--surface2);display:block}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.empty{border:1px dashed var(--line2);background:transparent}
+.shots{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:8px;align-items:center}
+.shots .sh{width:100%;height:50px;object-fit:cover;border-radius:8px;background:var(--surface2)}
+.hero{position:relative;height:150px;border-radius:12px;overflow:hidden;flex:none;background:linear-gradient(135deg,#1f2d33,#2c4a52)}
+.hero .himg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic{position:relative;aspect-ratio:16/10}
+.pic .car,.big .car{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-50%)}
+.pic .pimg,.big .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.big{position:relative;aspect-ratio:16/8;max-height:230px;padding:0}
+.big .car{max-height:none;margin:0}
+.th{position:relative;overflow:hidden;display:block;height:46px}
+.th .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.7)}
+.sbar{z-index:7}
+.phone.wa .sbar{color:#fff}
+.slotr .who{flex:1;justify-content:flex-start}
+.demo .row.slotr{padding:5px 10px}
+.av{width:26px;height:26px}
+.hist{display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--line2);margin-left:10px;padding-left:14px}
+.hist .h{position:relative;display:flex;gap:10px;align-items:center;padding:5px 0;font-size:13px}
+.hist .h i{position:absolute;left:-20px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.hist .h span{margin-left:auto}
