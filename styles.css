@@ -318,3 +318,16 @@ body.open .drawer{transform:none}body.open .drawer-bg{opacity:1;pointer-events:a
 .hist .h{position:relative;display:flex;gap:10px;align-items:center;padding:5px 0;font-size:13px}
 .hist .h i{position:absolute;left:-20px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
 .hist .h span{margin-left:auto}
+.biz{display:flex;align-items:center;gap:10px;padding:2px 0 4px;min-width:0}
+.mk{flex:none;width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 13px/1 "Space Grotesk",sans-serif;letter-spacing:.02em}
+.mk.lg{position:absolute;right:12px;top:10px;z-index:2;width:30px;height:30px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.bn{display:flex;flex-direction:column;min-width:0;flex:1}
+.bn b{font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bn small,.advt small{font-size:11.5px;color:var(--muted);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adv{display:flex;align-items:center;gap:8px;flex:none;padding:4px 10px 4px 4px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.advp{position:relative;width:28px;height:28px;border-radius:50%;overflow:hidden;flex:none;background:var(--surface2)}
+.advp img{width:100%;height:100%;object-fit:cover;display:block}
+.advp i{position:absolute;right:0;bottom:0;width:8px;height:8px;border-radius:50%;background:#25D366;border:2px solid var(--surface)}
+.advt{display:flex;flex-direction:column;min-width:0}
+.advt b{font-size:12px;line-height:1.2;white-space:nowrap}
+@media (max-width:520px){.advt small{display:none}.adv{padding-right:8px}.bn small{font-size:11px}}

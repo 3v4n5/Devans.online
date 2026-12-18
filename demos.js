@@ -66,6 +66,10 @@
   /* ---------- 1. Menú digital (celular) ---------- */
   var F = { bandeja: '1702827495434-629df15aa136', sancocho: '1627880872609-f7ddd76616c2', pechuga: '1675984491214-609854c3ab8d', jugo: '1657101455328-6821c90b0ad3', limonada: '1535922964111-cf1f1e862dcc', tres: '1570781148825-b9c37b9531e7' };
   var AV = { a: '1618077360395-f3068be8e001', b: '1650381473833-3e2c74a40fbf', c: '1625241152315-4a698f74ceb7' };
+  function biz(mark, name, sub, av, who, role) {
+    return '<div class="biz"><span class="mk">' + mark + '</span><span class="bn"><b>' + name + '</b><small>' + sub + '</small></span>' +
+      (av ? '<span class="adv"><span class="advp">' + im(av, 64, 64) + '<i class="on"></i></span><span class="advt"><b>' + who + '</b><small>' + role + '</small></span></span>' : '') + '</div>';
+  }
   function menuDemo(slot) {
     var cats = {
       'Del día': [['Bandeja paisa', 28000, 'Frijoles, arroz, chicharrón y huevo', F.bandeja], ['Sancocho de gallina', 22000, 'Con yuca, plátano y mazorca', F.sancocho], ['Pechuga a la plancha', 24000, 'Con ensalada y papa criolla', F.pechuga]],
@@ -74,7 +78,7 @@
     };
     var names = Object.keys(cats), cat, cart, view, tm = [];
     slot.innerHTML = phone(
-      '<div class="cover">' + im(F.bandeja, 560, 240, 'cimg') + '<div class="cov"><b>Mi restaurante</b><span><i class="dot"></i>Abierto · 25–35 min · Domicilios</span></div></div>' +
+      '<div class="cover"><span class="mk lg">SC</span>' + im(F.bandeja, 560, 240, 'cimg') + '<div class="cov"><b>Sabor Caleño</b><span><i class="dot"></i>Abierto hasta 9 pm · Domicilios</span></div></div>' +
       '<div class="ph-tabs"></div><div class="ph-list"></div><div class="ph-foot"></div><div class="ph-over" hidden></div>');
     var tabs = $('.ph-tabs', slot), list = $('.ph-list', slot), foot = $('.ph-foot', slot), over = $('.ph-over', slot);
     function total() { var t = 0; Object.keys(cart).forEach(function (k) { t += cart[k].q * cart[k].p; }); return t; }
@@ -143,7 +147,7 @@
     for (var i = 1; days.length < 5; i++) { var d = new Date(); d.setDate(d.getDate() + i); if (d.getDay() !== 0) days.push({ l: wd[d.getDay()], n: d.getDate() }); }
     var tab, sv, dy, hr, done;
     slot.innerHTML = phone(
-      '<div class="cover sm">' + im('1792735207154-5af8a6e4d1a9', 560, 200, 'cimg') + '<div class="cov"><b>Mi barbería</b><span><i class="dot"></i>Reserva en 20 segundos</span></div></div>' +
+      '<div class="cover sm"><span class="mk lg">DC</span>' + im('1792735207154-5af8a6e4d1a9', 560, 200, 'cimg') + '<div class="cov"><b>Barbería Don Corte</b><span><i class="dot"></i>Con Andrés · reserva en 20 segundos</span></div></div>' +
       '<div class="seg2 wide"><button type="button" class="chipb" data-tab="c">Cliente</button><button type="button" class="chipb" data-tab="n">Negocio</button></div>' +
       '<div class="ph-body"></div><div class="ph-foot"></div><div class="ph-over" hidden></div>');
     var body = $('.ph-body', slot), foot = $('.ph-foot', slot), over = $('.ph-over', slot);
@@ -210,7 +214,7 @@
     ];
     var stg, tab;
     slot.innerHTML = browser('tu-taller.devans.online',
-      '<div class="seg2 wide"><button type="button" class="chipb" data-tab="p">Panel del taller</button><button type="button" class="chipb" data-tab="c">Lo que ve el cliente</button></div><div class="tbody"></div>');
+      biz('MR', 'Motos El Rayo', 'Taller de motos · Cali', AV.a, 'Jhon M.', 'Jefe de taller') + '<div class="seg2 wide"><button type="button" class="chipb" data-tab="p">Panel del taller</button><button type="button" class="chipb" data-tab="c">Lo que ve el cliente</button></div><div class="tbody"></div>');
     var tb = $('.tbody', slot);
     function stepper(n) {
       return '<div class="stp">' + stages.map(function (s, i) { return '<div class="st' + (i < n ? ' d' : '') + (i === n ? ' c' : '') + '"><i>' + (i < n ? '✓' : i + 1) + '</i><span>' + s + '</span></div>'; }).join('') + '</div>';
@@ -226,7 +230,7 @@
           '<div class="row mini"><span>#002 · Celular · Pantalla</span><span class="tag dr">Diagnóstico</span></div><div class="row mini"><span>#003 · Portátil · No enciende</span><span class="tag dr">Recibido</span></div>';
         var cb = $('.chatbox', slot); cb.scrollTop = cb.scrollHeight;
       } else {
-        tb.innerHTML = '<div class="dhero">' + im(MOTO[1], 900, 360, 'himg') + '<div class="cov"><b>Tu moto · Orden #001</b><span>Taller Demo · actualizado hoy</span></div></div>' + stepper(stg) +
+        tb.innerHTML = '<div class="dhero">' + im(MOTO[1], 900, 360, 'himg') + '<div class="cov"><b>Tu moto · Orden #001</b><span>Motos El Rayo · actualizado hoy</span></div></div>' + stepper(stg) +
           '<div class="bubble in" style="align-self:stretch;max-width:none">' + (stg === 4 ? 'Tu moto está lista para recoger.' : (stg === 3 ? 'Estamos reparando tu moto.' : (stg === 2 ? 'Tienes una cotización por aprobar en WhatsApp.' : 'Recibimos tu moto, ya la estamos revisando.'))) + '</div>' +
           '<div class="hist">' + stages.slice(0, stg + 1).map(function (n, i) { return '<div class="h"><i></i><b>' + n + '</b><span class="fine">' + ['8:40', '10:05', '10:12', '10:19', '16:40'][i] + '</span></div>'; }).reverse().join('') + '</div><div class="fine">Sin llamar al taller: el estado se actualiza solo.</div>';
       }
@@ -266,7 +270,7 @@
     var types = ['Todos', 'Sedán', 'SUV', 'Camioneta'];
     var ft, so, open;
     function num(n) { return n.toLocaleString('es-CO'); }
-    slot.innerHTML = browser('tu-catalogo.devans.online', '<div class="cbody"></div><div class="toast" hidden></div>');
+    slot.innerHTML = browser('tu-catalogo.devans.online', biz('AM', 'AutoMax Cali', 'Usados certificados', AV.b, 'Laura Gómez', 'Asesora comercial') + '<div class="cbody"></div><div class="toast" hidden></div>');
     var body = $('.cbody', slot), toast = $('.toast', slot);
     function bg(c) { return 'background:linear-gradient(135deg,' + c.c + '22,' + c.c + '44)'; }
     function render() {
@@ -294,7 +298,7 @@
       else if (b.dataset.so) { so = so === b.dataset.so ? null : b.dataset.so; render(); }
       else if (b.dataset.open) { open = +b.dataset.open; render(); }
       else if (b.classList.contains('back')) { open = null; render(); }
-      else if (b.classList.contains('interest')) { toast.hidden = false; toast.textContent = 'Se abre WhatsApp con este vehículo ya mencionado.'; }
+      else if (b.classList.contains('interest')) { toast.hidden = false; toast.textContent = 'Se abre WhatsApp con Laura, tu asesora, y este vehículo ya mencionado.'; }
     });
     function reset() { ft = 'Todos'; so = null; open = null; render(); }
     reset();
