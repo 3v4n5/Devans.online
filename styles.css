@@ -300,8 +300,8 @@ body.open .drawer{transform:none}body.open .drawer-bg{opacity:1;pointer-events:a
 .av.empty{border:1px dashed var(--line2);background:transparent}
 .shots{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:8px;align-items:center}
 .shots .sh{width:100%;height:50px;object-fit:cover;border-radius:8px;background:var(--surface2)}
-.hero{position:relative;height:150px;border-radius:12px;overflow:hidden;flex:none;background:linear-gradient(135deg,#1f2d33,#2c4a52)}
-.hero .himg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.demo .dhero{position:relative;height:150px;border-radius:12px;overflow:hidden;flex:none;background:linear-gradient(135deg,#1f2d33,#2c4a52)}
+.demo .dhero .himg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pic{position:relative;aspect-ratio:16/10}
 .pic .car,.big .car{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-50%)}
 .pic .pimg,.big .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

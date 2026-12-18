@@ -226,7 +226,7 @@
           '<div class="row mini"><span>#002 · Celular · Pantalla</span><span class="tag dr">Diagnóstico</span></div><div class="row mini"><span>#003 · Portátil · No enciende</span><span class="tag dr">Recibido</span></div>';
         var cb = $('.chatbox', slot); cb.scrollTop = cb.scrollHeight;
       } else {
-        tb.innerHTML = '<div class="hero">' + im(MOTO[1], 900, 360, 'himg') + '<div class="cov"><b>Tu moto · Orden #001</b><span>Taller Demo · actualizado hoy</span></div></div>' + stepper(stg) +
+        tb.innerHTML = '<div class="dhero">' + im(MOTO[1], 900, 360, 'himg') + '<div class="cov"><b>Tu moto · Orden #001</b><span>Taller Demo · actualizado hoy</span></div></div>' + stepper(stg) +
           '<div class="bubble in" style="align-self:stretch;max-width:none">' + (stg === 4 ? 'Tu moto está lista para recoger.' : (stg === 3 ? 'Estamos reparando tu moto.' : (stg === 2 ? 'Tienes una cotización por aprobar en WhatsApp.' : 'Recibimos tu moto, ya la estamos revisando.'))) + '</div>' +
           '<div class="hist">' + stages.slice(0, stg + 1).map(function (n, i) { return '<div class="h"><i></i><b>' + n + '</b><span class="fine">' + ['8:40', '10:05', '10:12', '10:19', '16:40'][i] + '</span></div>'; }).reverse().join('') + '</div><div class="fine">Sin llamar al taller: el estado se actualiza solo.</div>';
       }
