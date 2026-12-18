@@ -177,3 +177,8 @@ body.open .drawer{transform:none}body.open .drawer-bg{opacity:1;pointer-events:a
 .rel{display:flex;flex-direction:column;gap:4px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600}
 .rel span{font-size:12px;color:var(--accent-text);text-transform:uppercase;letter-spacing:.08em}
 .rel:hover{border-color:var(--accent)}
+.pfig{margin:0 0 40px;max-width:1040px}
+.pfig img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:18px;border:1px solid var(--line);background:var(--surface2)}
+.pfig figcaption{margin-top:8px;font-size:12px;color:var(--muted)}
+.pfig figcaption a{text-decoration:underline}
+.card .thumb{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:16px 16px 0 0;background:var(--surface2)}
