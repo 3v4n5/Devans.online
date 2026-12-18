@@ -110,3 +110,14 @@ body.open .drawer{transform:none}body.open .drawer-bg{opacity:1;pointer-events:a
 }
 .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:10px;font-weight:600;z-index:100}.skip:focus{left:12px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* ---- landing por ciudad ---- */
+.who{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.who li{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--surface);font-weight:500}
+.faq{display:grid;gap:10px;max-width:820px}
+.qa{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 18px}
+.qa summary{cursor:pointer;padding:16px 0;font-weight:600;font-family:'Space Grotesk',sans-serif,sans-serif;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";float:right;color:var(--accent)}
+.qa[open] summary::after{content:"–"}
+.qa p{margin:0 0 16px;color:var(--muted)}
