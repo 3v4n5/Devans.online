@@ -165,3 +165,15 @@ body.open .drawer{transform:none}body.open .drawer-bg{opacity:1;pointer-events:a
 .ad{display:flex;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
 .ad:last-child{border-bottom:0}.ad b{white-space:nowrap;color:var(--accent-text)}
 @media(max-width:560px){.ad{flex-direction:column;gap:4px}}
+
+/* ---- blog ---- */
+.post{max-width:720px}
+.post h2{font:700 26px 'Space Grotesk',sans-serif;margin:40px 0 12px;letter-spacing:-.01em}
+.post p{color:var(--soft);font-size:17px;line-height:1.75;margin:0 0 16px}
+.post ul{margin:0 0 18px;padding-left:22px;display:grid;gap:8px;color:var(--soft);font-size:17px;line-height:1.65}
+.post li::marker{color:var(--accent-text)}
+.postcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.rels{display:grid;gap:10px;margin-top:14px}
+.rel{display:flex;flex-direction:column;gap:4px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600}
+.rel span{font-size:12px;color:var(--accent-text);text-transform:uppercase;letter-spacing:.08em}
+.rel:hover{border-color:var(--accent)}
