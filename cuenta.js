@@ -4,10 +4,25 @@
   const URL_SB = 'https://yuhygastwphvacjbxquh.supabase.co';
   const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1aHlnYXN0d3BodmFjamJ4cXVoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MDE2NjEsImV4cCI6MjExMzE3NzY2MX0.lVPjliswujw0jeJfOCjM6a1AoyaMKTdXsZuZQjofG1c';
   const APPS = 'https://3v4n5.github.io/';
+  /* íconos de línea por servicio (trazos estilo Lucide, licencia ISC) */
+  const SVG = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICON = {
+    catalogo: SVG('<path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.65 5H8.4a2 2 0 0 0-1.9 1.26L5 10 3 8"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M7 14h.01M17 14h.01M5 18v2M19 18v2"/>'),
+    agenda: SVG('<path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>'),
+    menu: SVG('<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>'),
+  };
+  /* Unsplash sirve cada foto en el ancho que se pida: se arma un srcset para que cada pantalla baje la nitidez que necesita */
+  const ANCHOS = [480, 800, 1200, 1600, 2400];
+  const fuentes = url => {
+    if (!/^https:\/\//.test(url || '')) return null;
+    if (!/^https:\/\/images\.unsplash\.com\//.test(url)) return { src: url, srcset: '' };
+    const b = url.split('?')[0], u = w => `${b}?auto=format&fit=crop&q=80&w=${w}`;
+    return { src: u(1200), srcset: ANCHOS.map(w => u(w) + ' ' + w + 'w').join(', ') };
+  };
   const PROD = {
-    catalogo: { n: 'Catálogo de vehículos', ic: '🚗', repo: 'catalogo-saas', demo: 'demo-autos-devans', img: 'https://images.unsplash.com/photo-1574023240744-64c47c8c0676?auto=format&fit=crop&q=70&w=800&h=420', uso: 'vehículos', pag: 'servicio-catalogo.html', txt: 'Tu inventario con fotos, fichas y asesores, listo para compartir por WhatsApp.' },
-    agenda: { n: 'Agenda de citas', ic: '📅', repo: 'agenda-saas', demo: 'demo-barberia-devans', img: 'https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&q=70&w=800&h=420', uso: 'citas (30 días)', pag: 'servicio-agenda.html', txt: 'Reservas en línea 24/7, profesionales, horarios y recordatorios.' },
-    menu: { n: 'Menú digital', ic: '🍽️', repo: 'menu-saas', demo: 'demo-restaurante-devans', img: 'https://images.unsplash.com/photo-1702827495434-629df15aa136?auto=format&fit=crop&q=70&w=800&h=420', uso: 'platos', pag: 'servicio-menu.html', txt: 'Carta con QR, pedidos con ticket, cuentas por mesa y pago en línea.' },
+    catalogo: { n: 'Catálogo de vehículos', ic: '🚗', repo: 'catalogo-saas', demo: 'demo-autos-devans', img: 'https://images.unsplash.com/photo-1574023240744-64c47c8c0676', uso: 'vehículos', pag: 'servicio-catalogo.html', txt: 'Tu inventario con fotos, fichas y asesores, listo para compartir por WhatsApp.' },
+    agenda: { n: 'Agenda de citas', ic: '📅', repo: 'agenda-saas', demo: 'demo-barberia-devans', img: 'https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5', uso: 'citas (30 días)', pag: 'servicio-agenda.html', txt: 'Reservas en línea 24/7, profesionales, horarios y recordatorios.' },
+    menu: { n: 'Menú digital', ic: '🍽️', repo: 'menu-saas', demo: 'demo-restaurante-devans', img: 'https://images.unsplash.com/photo-1702827495434-629df15aa136', uso: 'platos', pag: 'servicio-menu.html', txt: 'Carta con QR, pedidos con ticket, cuentas por mesa y pago en línea.' },
   };
   const NIV = { esencial: { n: 'Esencial', m: 49000 }, negocio: { n: 'Negocio', m: 89000 }, pro: { n: 'Pro', m: 149000 } };
   const KS = 'devans-cuenta-sesion';
@@ -16,8 +31,11 @@
   const pesos = n => '$' + Math.round(n).toLocaleString('es-CO');
   const fecha = f => new Date(f).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' });
   const dias = f => Math.ceil((new Date(f) - Date.now()) / 864e5);
-  /* portada de la tarjeta: la foto del negocio si tiene, si no una de referencia del servicio */
-  const portada = (url, P) => `<div class="cx-img"><img src="${esc(/^https:\/\//.test(url || '') ? url : P.img)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${P.img}'"><span class="ic" aria-hidden="true">${P.ic}</span></div>`;
+  /* portada de la tarjeta: la foto del negocio si tiene, si no una de referencia del servicio, siempre en alta resolución */
+  const portada = (url, P, prod) => {
+    const f = fuentes(url) || fuentes(P.img), d = fuentes(P.img);
+    return `<div class="cx-img"><img src="${esc(f.src)}"${f.srcset ? ` srcset="${esc(f.srcset)}" sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 400px"` : ''} alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${d.src}'"><span class="ic">${ICON[prod]}</span></div>`;
+  };
   const sinFin = f => new Date(f).getFullYear() >= 2090;
 
   let ses = null; try { ses = JSON.parse(localStorage.getItem(KS)); } catch {}
@@ -72,8 +90,8 @@
       const P = PROD[s.producto], [et, cl] = estado(s), dueno = s.rol === 'dueno';
       const nv = NIV[s.efectivo] ? NIV[s.efectivo].n : s.efectivo;
       const pagar = dueno && !sinFin(s.activo_hasta);
-      return `<article class="cx-card cx-svc">${portada(s.imagen, P)}
-        <div class="pr">${esc(P.n)}</div>
+      return `<article class="cx-card cx-svc">${portada(s.imagen, P, s.producto)}
+        <div class="pr"><span class="mini">${ICON[s.producto]}</span>${esc(P.n)}</div>
         <h3>${esc(s.nombre || 'Sin nombre todavía')}</h3>
         <div class="est"><span class="cx-badge ${cl}">${esc(et)}</span><span class="cx-badge">Plan ${esc(nv)}</span>${dueno ? '' : '<span class="cx-badge">Equipo</span>'}${s.publicado ? '' : '<span class="cx-badge b-aviso">Sin publicar</span>'}${d.admin && sinFin(s.activo_hasta) ? '<span class="cx-badge cx-admin">Demo</span>' : ''}</div>
         <p class="det">${dueno ? 'Eres el dueño de este negocio.' : 'Entras como parte del equipo de este negocio.'}</p>
@@ -84,8 +102,8 @@
     const tengo = new Set(mios.filter(s => s.rol === 'dueno').map(s => s.producto));
     const faltan = Object.keys(PROD).filter(p => !tengo.has(p));
     $('secMas').hidden = !faltan.length;
-    $('mas').innerHTML = faltan.map(p => `<article class="cx-card cx-svc nuevo">${portada('', PROD[p])}
-      <div class="pr">${esc(PROD[p].n)}</div>
+    $('mas').innerHTML = faltan.map(p => `<article class="cx-card cx-svc nuevo">${portada('', PROD[p], p)}
+      <div class="pr"><span class="mini">${ICON[p]}</span>${esc(PROD[p].n)}</div>
       <p class="det">${esc(PROD[p].txt)}</p>
       <p class="det">Desde ${pesos(NIV.esencial.m)} al mes · 30 días gratis</p>
       <div class="bt"><button class="btn btn-primary" data-nuevo="${p}" type="button">Empezar prueba</button><a class="btn btn-ghost" href="${APPS + PROD[p].repo}/?n=${PROD[p].demo}" target="_blank" rel="noopener">Ver demo</a><a class="btn btn-ghost" href="${PROD[p].pag}">Detalles</a></div>
@@ -123,7 +141,7 @@
       const vig = new Date(c.activo_hasta) > Date.now(), d = dias(c.activo_hasta);
       const ven = c.demo || sinFin(c.activo_hasta) ? '<span class="cx-badge cx-admin">Demo</span>' : vig ? `${fecha(c.activo_hasta)} <small>(${d} d)</small>` : `<span class="cx-badge b-mal">Vencido ${fecha(c.activo_hasta)}</span>`;
       const pl = c.plan === 'prueba' ? '<span class="cx-badge b-prueba">Prueba</span>' : `<span class="cx-badge ${c.plan === 'activo' ? 'b-ok' : 'b-mal'}">${esc(NIV[c.nivel] ? NIV[c.nivel].n : c.nivel)}</span>`;
-      return `<tr><td><a href="${APPS + PROD[c.producto].repo}/?n=${encodeURIComponent(c.slug)}" target="_blank" rel="noopener">${esc(c.nombre || c.slug)}</a></td><td>${esc(PROD[c.producto].n)}</td><td>${esc(c.email || '—')}</td><td>${pl}</td><td>${ven}</td><td>${c.cantidad} <small>${esc(PROD[c.producto].uso)}</small></td></tr>`;
+      return `<tr><td><a href="${APPS + PROD[c.producto].repo}/?n=${encodeURIComponent(c.slug)}" target="_blank" rel="noopener">${esc(c.nombre || c.slug)}</a></td><td><span class="cx-tico">${ICON[c.producto]}</span>${esc(PROD[c.producto].n)}</td><td>${esc(c.email || '—')}</td><td>${pl}</td><td>${ven}</td><td>${c.cantidad} <small>${esc(PROD[c.producto].uso)}</small></td></tr>`;
     }).join('') : '<tr><td colspan="6">Sin resultados.</td></tr>';
   }
   ['fBuscar', 'fProd', 'fEstado'].forEach(id => $(id).addEventListener('input', filtrar));
