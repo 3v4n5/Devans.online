@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('devans-theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="stylesheet" href="styles.css?v=8">
-<link rel="stylesheet" href="cuenta.css?v=3">
+<link rel="stylesheet" href="cuenta.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -57,9 +57,15 @@
       <h1 id="hola">Hola</h1>
       <p class="cx-lead" id="sub"></p>
     </div>
-    <div class="cx-acts"><span class="cx-badge cx-admin" id="bAdmin" hidden>Super admin</span><button class="btn btn-ghost" id="bSalir" type="button">Salir</button></div>
+    <div class="cx-acts"><span class="cx-badge cx-admin" id="bAdmin" hidden>Super admin</span><button class="btn btn-ghost" id="bDatos" type="button">Mis datos</button><button class="btn btn-ghost" id="bSalir" type="button">Salir</button></div>
   </div>
   <div class="cx-aviso" id="aviso" hidden></div>
+  <form class="cx-card cx-nombre" id="fNombre" hidden novalidate>
+    <div><b>¿Cómo te llamamos?</b><p class="cx-mini">Tu nombre aparece aquí y en tus paneles en lugar del correo.</p></div>
+    <input id="nNombre" autocomplete="name" placeholder="Tu nombre" aria-label="Tu nombre" maxlength="60">
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    <p class="cx-err" id="nErr" role="alert"></p>
+  </form>
 
   <h2 class="cx-h2">Mis servicios</h2>
   <div class="cx-grid" id="lista"></div>
@@ -91,6 +97,18 @@
 </div>
 </main>
 
+<dialog id="dDatos" class="cx-dlg">
+  <form method="dialog" id="fDatos" class="cx-form">
+    <h3>Mis datos</h3>
+    <label>Nombre<input id="dNombre" autocomplete="name" maxlength="60" required></label>
+    <label>Celular / WhatsApp (opcional)<input id="dTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="300 000 0000"></label>
+    <label>Correo<input id="dMail" type="email" disabled></label>
+    <p class="cx-mini">El correo es tu usuario para entrar. Para cambiarlo, escríbenos por WhatsApp.</p>
+    <p class="cx-err" id="dErr" role="alert"></p>
+    <div class="cx-dlg-acts"><button class="cx-link" id="dClave" type="button">Cambiar contraseña</button><span style="flex:1"></span><button class="btn btn-ghost" value="cancel" formnovalidate>Cancelar</button><button class="btn btn-primary" id="dBtn" value="ok">Guardar</button></div>
+  </form>
+</dialog>
+
 <dialog id="dPagar" class="cx-dlg">
   <form method="dialog" id="fPagar">
     <h3 id="pTit">Renovar plan</h3>
@@ -105,5 +123,5 @@
 </dialog>
 
 <footer class="foot"><div class="wrap"><span>© 2026 Devans · Evans R. Mondragon · Cali, Valle del Cauca</span><span class="ln"><a href="precios.html">Precios</a><a href="terminos.html">Términos</a><a href="https://wa.me/573127921501">Soporte</a></span></div></footer>
-<script src="app.js"></script><script src="cuenta.js?v=3"></script>
+<script src="app.js"></script><script src="cuenta.js?v=4"></script>
 </body></html>

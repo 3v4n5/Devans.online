@@ -83,7 +83,9 @@
   let datos = null;
   function pintar() {
     const d = datos, mios = d.servicios;
-    $('hola').textContent = 'Hola' + (d.email ? ', ' + d.email.split('@')[0] : '');
+    const primer = (d.nombre || '').split(/\s+/)[0];
+    $('hola').textContent = 'Hola, ' + (primer || (d.email ? d.email.split('@')[0] : ''));
+    $('fNombre').hidden = !!d.nombre;
     $('sub').textContent = mios.length ? 'Tienes ' + mios.length + (mios.length === 1 ? ' servicio' : ' servicios') + ' con esta cuenta (' + d.email + ').' : 'Aún no tienes servicios con ' + d.email + '. Empieza uno gratis abajo.';
     $('bAdmin').hidden = !d.admin;
     $('lista').innerHTML = mios.length ? mios.map((s, i) => {
@@ -135,13 +137,13 @@
       if (es === 'activo' && !(c.plan === 'activo' && vig && !c.demo)) return false;
       if (es === 'prueba' && !(c.plan === 'prueba' && vig)) return false;
       if (es === 'vencido' && vig) return false;
-      return !q || (c.nombre + ' ' + c.email + ' ' + c.slug).toLowerCase().includes(q);
+      return !q || (c.nombre + ' ' + c.email + ' ' + (c.dueno || '') + ' ' + c.slug).toLowerCase().includes(q);
     });
     $('clientes').innerHTML = fil.length ? fil.map(c => {
       const vig = new Date(c.activo_hasta) > Date.now(), d = dias(c.activo_hasta);
       const ven = c.demo || sinFin(c.activo_hasta) ? '<span class="cx-badge cx-admin">Demo</span>' : vig ? `${fecha(c.activo_hasta)} <small>(${d} d)</small>` : `<span class="cx-badge b-mal">Vencido ${fecha(c.activo_hasta)}</span>`;
       const pl = c.plan === 'prueba' ? '<span class="cx-badge b-prueba">Prueba</span>' : `<span class="cx-badge ${c.plan === 'activo' ? 'b-ok' : 'b-mal'}">${esc(NIV[c.nivel] ? NIV[c.nivel].n : c.nivel)}</span>`;
-      return `<tr><td><a href="${APPS + PROD[c.producto].repo}/?n=${encodeURIComponent(c.slug)}" target="_blank" rel="noopener">${esc(c.nombre || c.slug)}</a></td><td><span class="cx-tico">${ICON[c.producto]}</span>${esc(PROD[c.producto].n)}</td><td>${esc(c.email || '—')}</td><td>${pl}</td><td>${ven}</td><td>${c.cantidad} <small>${esc(PROD[c.producto].uso)}</small></td></tr>`;
+      return `<tr><td><a href="${APPS + PROD[c.producto].repo}/?n=${encodeURIComponent(c.slug)}" target="_blank" rel="noopener">${esc(c.nombre || c.slug)}</a></td><td><span class="cx-tico">${ICON[c.producto]}</span>${esc(PROD[c.producto].n)}</td><td>${c.dueno ? esc(c.dueno) + '<br><small>' + esc(c.email || '') + '</small>' : esc(c.email || '—')}</td><td>${pl}</td><td>${ven}</td><td>${c.cantidad} <small>${esc(PROD[c.producto].uso)}</small></td></tr>`;
     }).join('') : '<tr><td colspan="6">Sin resultados.</td></tr>';
   }
   ['fBuscar', 'fProd', 'fEstado'].forEach(id => $(id).addEventListener('input', filtrar));
@@ -180,6 +182,39 @@
     if (p) abrirPago(datos.servicios[+p.dataset.pagar]);
   });
   $('mas').addEventListener('click', e => { const n = e.target.closest('[data-nuevo]'); if (n) abrir(n.dataset.nuevo); });
+
+
+  /* Mis datos: nombre y celular quedan en el perfil de la cuenta (sirven en las tres apps) */
+  async function guardarPerfil(cambios) {
+    if (!(await vigente())) throw new Error('Tu sesión terminó. Vuelve a entrar.');
+    const r = await fetch(URL_SB + '/auth/v1/user', { method: 'PUT', headers: { ...JH, Authorization: 'Bearer ' + ses.access_token }, body: JSON.stringify({ data: cambios }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.msg || j.message || 'No se pudo guardar. Inténtalo de nuevo.');
+    if (ses) guardar({ ...ses, user: j });
+    Object.assign(datos, { nombre: j.user_metadata?.nombre || cambios.nombre || datos.nombre, telefono: j.user_metadata?.telefono ?? datos.telefono });
+    pintar();
+  }
+  const limpioNombre = v => v.replace(/\s+/g, ' ').trim().slice(0, 60).split(' ').map(w => w ? w[0].toLocaleUpperCase('es') + w.slice(1) : w).join(' ');
+  $('fNombre').addEventListener('submit', async e => {
+    e.preventDefault(); const n = limpioNombre($('nNombre').value); $('nErr').textContent = '';
+    if (n.length < 2) return ($('nErr').textContent = 'Escribe tu nombre.');
+    try { await guardarPerfil({ nombre: n }); } catch (err) { $('nErr').textContent = err.message; }
+  });
+  $('bDatos').addEventListener('click', () => {
+    $('dNombre').value = datos.nombre || ''; $('dTel').value = datos.telefono || ''; $('dMail').value = datos.email || ''; $('dErr').textContent = '';
+    $('dDatos').showModal();
+  });
+  $('dBtn').addEventListener('click', async e => {
+    e.preventDefault(); const n = limpioNombre($('dNombre').value), t = $('dTel').value.replace(/[^\d+ ]/g, '').trim();
+    if (n.length < 2) return ($('dErr').textContent = 'Escribe tu nombre.');
+    $('dBtn').disabled = true;
+    try { await guardarPerfil({ nombre: n, telefono: t }); $('dDatos').close(); } catch (err) { $('dErr').textContent = err.message; }
+    $('dBtn').disabled = false;
+  });
+  $('dClave').addEventListener('click', async () => {
+    const r = await fetch(URL_SB + '/auth/v1/recover?redirect_to=' + encodeURIComponent(APPS + 'menu-saas/panel.html'), { method: 'POST', headers: JH, body: JSON.stringify({ email: datos.email }) });
+    $('dErr').innerHTML = r.ok ? '<span class="cx-ok">Te enviamos un correo para crear una contraseña nueva.</span>' : 'No se pudo enviar el correo. Inténtalo en unos minutos.';
+  });
 
   function vista(v) { $('cargando').hidden = true; $('vEntrar').hidden = v !== 'entrar'; $('vCuenta').hidden = v !== 'cuenta'; }
   async function cargar() {

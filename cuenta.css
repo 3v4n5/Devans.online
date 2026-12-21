@@ -77,3 +77,11 @@
 .cx-svc.nuevo .cx-img img{filter:saturate(.8) brightness(.92)}
 @media (max-width:640px){.cx-img{max-height:none;margin:-18px -18px 4px;width:calc(100% + 36px)}.cx-card{padding:18px}.cx-img .ic{width:40px;height:40px}}
 @media (min-width:1400px){.cx-grid{grid-template-columns:repeat(3,1fr)}}
+.cx-nombre{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:20px;box-shadow:none;border-color:var(--accent)}
+.cx-nombre>div{flex:1 1 240px}.cx-nombre .cx-mini{margin:4px 0 0}
+.cx-nombre input{flex:1 1 200px}
+.cx-nombre .cx-err{flex-basis:100%;min-height:0}
+.cx-dlg .cx-form label small{font-weight:400}
+.cx-dlg input:disabled{opacity:.7}
+@media (max-width:640px){.cx-acts{width:100%}.cx-acts .btn{flex:1}}
+.cx-nombre[hidden]{display:none}
