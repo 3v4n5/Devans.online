@@ -335,3 +335,9 @@ body.open .drawer{transform:none}body.open .drawer-bg{opacity:1;pointer-events:a
 .hd-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .hd-tabs .chipb{flex:1 1 auto;justify-content:center}
 .hdemo .demo[hidden]{display:none}
+.ptwrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.ptab{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.ptab th,.ptab td{padding:12px 14px;border-top:1px solid var(--line);text-align:center}
+.ptab thead th{border-top:0;font-family:"Space Grotesk",sans-serif;font-size:16px}
+.ptab th small{font-family:inherit;font-weight:500;color:var(--muted);font-size:13px}
+.ptab td:first-child,.ptab th:first-child{text-align:left}
