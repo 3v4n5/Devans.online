@@ -5,9 +5,9 @@
   const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1aHlnYXN0d3BodmFjamJ4cXVoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MDE2NjEsImV4cCI6MjExMzE3NzY2MX0.lVPjliswujw0jeJfOCjM6a1AoyaMKTdXsZuZQjofG1c';
   const APPS = 'https://3v4n5.github.io/';
   const PROD = {
-    catalogo: { n: 'Catálogo de vehículos', ic: '🚗', repo: 'catalogo-saas', demo: 'demo-autos-devans', uso: 'vehículos', pag: 'servicio-catalogo.html', txt: 'Tu inventario con fotos, fichas y asesores, listo para compartir por WhatsApp.' },
-    agenda: { n: 'Agenda de citas', ic: '📅', repo: 'agenda-saas', demo: 'demo-barberia-devans', uso: 'citas (30 días)', pag: 'servicio-agenda.html', txt: 'Reservas en línea 24/7, profesionales, horarios y recordatorios.' },
-    menu: { n: 'Menú digital', ic: '🍽️', repo: 'menu-saas', demo: 'demo-restaurante-devans', uso: 'platos', pag: 'servicio-menu.html', txt: 'Carta con QR, pedidos con ticket, cuentas por mesa y pago en línea.' },
+    catalogo: { n: 'Catálogo de vehículos', ic: '🚗', repo: 'catalogo-saas', demo: 'demo-autos-devans', img: 'https://images.unsplash.com/photo-1574023240744-64c47c8c0676?auto=format&fit=crop&q=70&w=800&h=420', uso: 'vehículos', pag: 'servicio-catalogo.html', txt: 'Tu inventario con fotos, fichas y asesores, listo para compartir por WhatsApp.' },
+    agenda: { n: 'Agenda de citas', ic: '📅', repo: 'agenda-saas', demo: 'demo-barberia-devans', img: 'https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&q=70&w=800&h=420', uso: 'citas (30 días)', pag: 'servicio-agenda.html', txt: 'Reservas en línea 24/7, profesionales, horarios y recordatorios.' },
+    menu: { n: 'Menú digital', ic: '🍽️', repo: 'menu-saas', demo: 'demo-restaurante-devans', img: 'https://images.unsplash.com/photo-1702827495434-629df15aa136?auto=format&fit=crop&q=70&w=800&h=420', uso: 'platos', pag: 'servicio-menu.html', txt: 'Carta con QR, pedidos con ticket, cuentas por mesa y pago en línea.' },
   };
   const NIV = { esencial: { n: 'Esencial', m: 49000 }, negocio: { n: 'Negocio', m: 89000 }, pro: { n: 'Pro', m: 149000 } };
   const KS = 'devans-cuenta-sesion';
@@ -16,6 +16,8 @@
   const pesos = n => '$' + Math.round(n).toLocaleString('es-CO');
   const fecha = f => new Date(f).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' });
   const dias = f => Math.ceil((new Date(f) - Date.now()) / 864e5);
+  /* portada de la tarjeta: la foto del negocio si tiene, si no una de referencia del servicio */
+  const portada = (url, P) => `<div class="cx-img"><img src="${esc(/^https:\/\//.test(url || '') ? url : P.img)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${P.img}'"><span class="ic" aria-hidden="true">${P.ic}</span></div>`;
   const sinFin = f => new Date(f).getFullYear() >= 2090;
 
   let ses = null; try { ses = JSON.parse(localStorage.getItem(KS)); } catch {}
@@ -70,8 +72,8 @@
       const P = PROD[s.producto], [et, cl] = estado(s), dueno = s.rol === 'dueno';
       const nv = NIV[s.efectivo] ? NIV[s.efectivo].n : s.efectivo;
       const pagar = dueno && !sinFin(s.activo_hasta);
-      return `<article class="cx-card cx-svc">
-        <div class="pr"><span class="ic" aria-hidden="true">${P.ic}</span>${esc(P.n)}</div>
+      return `<article class="cx-card cx-svc">${portada(s.imagen, P)}
+        <div class="pr">${esc(P.n)}</div>
         <h3>${esc(s.nombre || 'Sin nombre todavía')}</h3>
         <div class="est"><span class="cx-badge ${cl}">${esc(et)}</span><span class="cx-badge">Plan ${esc(nv)}</span>${dueno ? '' : '<span class="cx-badge">Equipo</span>'}${s.publicado ? '' : '<span class="cx-badge b-aviso">Sin publicar</span>'}${d.admin && sinFin(s.activo_hasta) ? '<span class="cx-badge cx-admin">Demo</span>' : ''}</div>
         <p class="det">${dueno ? 'Eres el dueño de este negocio.' : 'Entras como parte del equipo de este negocio.'}</p>
@@ -82,8 +84,8 @@
     const tengo = new Set(mios.filter(s => s.rol === 'dueno').map(s => s.producto));
     const faltan = Object.keys(PROD).filter(p => !tengo.has(p));
     $('secMas').hidden = !faltan.length;
-    $('mas').innerHTML = faltan.map(p => `<article class="cx-card cx-svc nuevo">
-      <div class="pr"><span class="ic" aria-hidden="true">${PROD[p].ic}</span>${esc(PROD[p].n)}</div>
+    $('mas').innerHTML = faltan.map(p => `<article class="cx-card cx-svc nuevo">${portada('', PROD[p])}
+      <div class="pr">${esc(PROD[p].n)}</div>
       <p class="det">${esc(PROD[p].txt)}</p>
       <p class="det">Desde ${pesos(NIV.esencial.m)} al mes · 30 días gratis</p>
       <div class="bt"><button class="btn btn-primary" data-nuevo="${p}" type="button">Empezar prueba</button><a class="btn btn-ghost" href="${APPS + PROD[p].repo}/?n=${PROD[p].demo}" target="_blank" rel="noopener">Ver demo</a><a class="btn btn-ghost" href="${PROD[p].pag}">Detalles</a></div>
