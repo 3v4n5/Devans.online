@@ -63,8 +63,8 @@
     return { play: play, stop: stop };
   }
 
-  /* ---------- 1. Menú digital (celular) ---------- */
-  var F = { bandeja: '1702827495434-629df15aa136', sancocho: '1627880872609-f7ddd76616c2', pechuga: '1675984491214-609854c3ab8d', jugo: '1657101455328-6821c90b0ad3', limonada: '1535922964111-cf1f1e862dcc', tres: '1570781148825-b9c37b9531e7' };
+  /* ---------- 1. Menú digital (celular) · igual a la app real: carta, pedido, ticket y cocina ---------- */
+  var F = { bandeja: '1736451179746-daec547771e5', chile: '1628394029760-0d7b0e083f90', tacos: '1582234372722-50d7ccc30ebd', picada: '1702827495434-629df15aa136', jugo: '1657101455328-6821c90b0ad3', limonada: '1535922964111-cf1f1e862dcc' };
   var AV = { a: '1618077360395-f3068be8e001', b: '1650381473833-3e2c74a40fbf', c: '1625241152315-4a698f74ceb7' };
   function biz(mark, name, sub, av, who, role) {
     return '<div class="biz"><span class="mk">' + mark + '</span><span class="bn"><b>' + name + '</b><small>' + sub + '</small></span>' +
@@ -72,82 +72,108 @@
   }
   function menuDemo(slot) {
     var cats = {
-      'Del día': [['Bandeja paisa', 28000, 'Frijoles, arroz, chicharrón y huevo', F.bandeja], ['Sancocho de gallina', 22000, 'Con yuca, plátano y mazorca', F.sancocho], ['Pechuga a la plancha', 24000, 'Con ensalada y papa criolla', F.pechuga]],
-      'Bebidas': [['Jugo natural', 7000, 'Mora, lulo o maracuyá', F.jugo], ['Limonada de coco', 9000, 'Cremosa y bien fría', F.limonada]],
-      'Postres': [['Tres leches', 10000, 'Porción individual', F.tres]]
+      'Platos fuertes': [['Bandeja paisa', 32000, 'Fríjoles, chicharrón, chorizo y huevo', F.bandeja, 'Popular'], ['Chile relleno', 28000, 'Con arroz y ensalada', F.chile, 'Recomendado']],
+      'Para compartir': [['Tacos de pulpo', 26000, 'Tres tacos con salsa de la casa', F.tacos, 'Picante'], ['Picada familiar', 58000, 'Carnes, papa criolla y maduro', F.picada, '']],
+      'Bebidas': [['Limonada de coco', 9000, 'Happy hour 5 a 7 pm', F.limonada, ''], ['Jugo natural', 6000, 'Mora, lulo o maracuyá', F.jugo, '']]
     };
-    var names = Object.keys(cats), cat, cart, view, tm = [];
+    var names = Object.keys(cats), tab, cat, cart, view, tipo, pago, est, tm = [];
     slot.innerHTML = phone(
-      '<div class="cover"><span class="mk lg">SC</span>' + im(F.bandeja, 560, 240, 'cimg') + '<div class="cov"><b>Sabor Caleño</b><span><i class="dot"></i>Abierto hasta 9 pm · Domicilios</span></div></div>' +
+      '<div class="cover sm"><span class="mk lg">LF</span>' + im(F.picada, 560, 200, 'cimg') + '<div class="cov"><b>La Fonda</b><span><i class="dot"></i>Mesa 4 · pide desde tu celular</span></div></div>' +
+      '<div class="seg2 wide"><button type="button" class="chipb" data-tab="c">Cliente</button><button type="button" class="chipb" data-tab="n">Cocina</button></div>' +
       '<div class="ph-tabs"></div><div class="ph-list"></div><div class="ph-foot"></div><div class="ph-over" hidden></div>');
     var tabs = $('.ph-tabs', slot), list = $('.ph-list', slot), foot = $('.ph-foot', slot), over = $('.ph-over', slot);
     function total() { var t = 0; Object.keys(cart).forEach(function (k) { t += cart[k].q * cart[k].p; }); return t; }
     function count() { var c = 0; Object.keys(cart).forEach(function (k) { c += cart[k].q; }); return c; }
+    function clear() { tm.forEach(clearTimeout); tm = []; }
+    var EST = ['Recibido', 'En preparación', '¡Listo!'];
+    function board() {
+      var mio = est >= 0 ? { c: 'A-024', w: tipo === 'llevar' ? 'Para llevar' : 'Mesa 4', i: count() + ' productos', p: (pago === 'linea' ? 'Pagado en línea' : 'Paga en caja'), me: 1 } : null;
+      var cols = [['Nuevos', [{ c: 'A-023', w: 'Mesa 2', i: '2 productos', p: 'Paga en caja' }]], ['En preparación', [{ c: 'A-021', w: 'Para llevar', i: '3 productos', p: 'Pagado en línea' }]], ['Listos', [{ c: 'A-020', w: 'Mesa 6', i: '1 producto', p: 'Pagado' }]]];
+      if (mio) cols[Math.min(est, 2)][1].unshift(mio);
+      return '<div class="mn-kpi"><span><b>24</b><small>pedidos hoy</small></span><span><b>$612.000</b><small>ventas hoy</small></span></div>' +
+        cols.map(function (col) {
+          return '<div class="mn-col"><b class="mn-ch">' + col[0] + ' <i>' + col[1].length + '</i></b>' + col[1].map(function (o) {
+            return '<div class="mn-tk' + (o.me ? ' hl' : '') + '"><span><b>' + o.c + '</b> · ' + o.w + '</span><small>' + o.i + ' · ' + o.p + '</small></div>';
+          }).join('') + '</div>';
+        }).join('');
+    }
     function render() {
+      $$('[data-tab]', slot).forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
+      if (tab === 'n') {
+        tabs.innerHTML = ''; foot.innerHTML = ''; over.hidden = true;
+        list.innerHTML = board();
+        return;
+      }
       tabs.innerHTML = names.map(function (n) { return '<button type="button" class="chipb' + (n === cat ? ' on' : '') + '" data-cat="' + n + '">' + n + '</button>'; }).join('');
       list.innerHTML = cats[cat].map(function (it) {
         var q = cart[it[0]] ? cart[it[0]].q : 0;
-        return '<div class="row item">' + im(it[3], 112, 112, 'thumb') + '<span class="meta"><b>' + it[0] + '</b><span class="fine d">' + it[2] + '</span><span class="pz">' + money(it[1]) + '</span></span>' +
+        return '<div class="row item">' + im(it[3], 112, 112, 'thumb') + '<span class="meta"><b>' + it[0] + '</b><span class="fine d">' + it[2] + '</span>' + (it[4] ? '<span class="mn-tag">' + it[4] + '</span>' : '') + '<span class="pz">' + money(it[1]) + '</span></span>' +
           '<span class="qty">' + (q ? '<i>' + q + '</i>' : '') + '<button type="button" class="plus" aria-label="Agregar ' + it[0] + '" data-add="' + it[0] + '" data-p="' + it[1] + '">+</button></span></div>';
       }).join('');
       var c = count();
       foot.innerHTML = c ? '<button type="button" class="dbtn cartbar">Ver pedido (' + c + ') · ' + money(total()) + '</button>' : '<div class="fine" style="text-align:center">Toca + para armar tu pedido</div>';
-    }
-    function lines() { return Object.keys(cart).map(function (k) { return cart[k].q + '× ' + k; }).join('<br>'); }
-    function showOver() {
+      if (view === 'menu') { over.hidden = true; return; }
       over.hidden = false;
-      tm.forEach(clearTimeout); tm = [];
-      $('.phone', slot).classList.toggle('wa', view === 'sent');
-      if (view === 'summary') {
+      if (view === 'checkout') {
         over.innerHTML = '<b class="ot">Tu pedido</b>' + Object.keys(cart).map(function (k) { return '<div class="row"><span>' + cart[k].q + '× ' + k + '</span><span class="fine">' + money(cart[k].q * cart[k].p) + '</span></div>'; }).join('') +
-          '<div class="row" style="margin-top:4px"><b>Total</b><b>' + money(total()) + '</b></div><button type="button" class="dbtn sendwa">Enviar pedido por WhatsApp</button><button type="button" class="dlink backm">Seguir pidiendo</button>';
+          '<div class="row" style="margin-top:2px"><b>Total</b><b>' + money(total()) + '</b></div>' +
+          '<span class="fine">¿Cómo lo quieres?</span><div class="seg2 wide"><button type="button" class="chipb' + (tipo === 'mesa' ? ' on' : '') + '" data-tipo="mesa">En la mesa 4</button><button type="button" class="chipb' + (tipo === 'llevar' ? ' on' : '') + '" data-tipo="llevar">Para llevar</button></div>' +
+          '<span class="fine">Pago</span><div class="seg2 wide"><button type="button" class="chipb' + (pago === 'caja' ? ' on' : '') + '" data-pago="caja">En caja</button><button type="button" class="chipb' + (pago === 'linea' ? ' on' : '') + '" data-pago="linea">En línea</button></div>' +
+          '<button type="button" class="dbtn confirm">Confirmar pedido</button><button type="button" class="dlink backm">Seguir pidiendo</button>';
       } else {
-        over.innerHTML = '<div class="wa-h"><span class="wa-av">' + im(AV.a, 72, 72) + '</span><span><b>Cliente · pedido web</b><small>escribiendo…</small></span></div>' +
-          '<div class="wa-body"><div class="bubble in typing"><i></i><i></i><i></i></div></div><button type="button" class="dlink backm">Hacer otro pedido</button>';
-        var wb = $('.wa-body', over), sm = $('.wa-h small', over);
-        tm.push(setTimeout(function () {
-          wb.innerHTML = '<div class="bubble in"><b>Nuevo pedido</b><br>' + lines() + '<br><b>Total ' + money(total()) + '</b><span class="hr">9:41</span></div>';
-          sm.textContent = 'en línea';
-        }, 1100));
-        tm.push(setTimeout(function () {
-          wb.insertAdjacentHTML('beforeend', '<div class="bubble out">Recibido. Tu pedido llega en 30 min.<span class="hr">9:42 ✓✓</span></div>');
-        }, 2300));
+        over.innerHTML = '<span class="fine" style="text-align:center">Tu ticket</span><b class="mn-code">A-024</b>' +
+          '<div class="mn-steps">' + EST.map(function (e, i) { return '<span class="' + (i < est ? 'ok' : i === est ? 'now' : '') + '"><i></i>' + e + '</span>'; }).join('') + '</div>' +
+          (est >= 2 ? '<div class="bubble out mn-ready">🔔 ¡Tu pedido está listo! Acércate a la barra.</div>' : '<div class="fine" style="text-align:center">Te avisamos con sonido cuando esté listo</div>') +
+          '<div class="row"><span>' + (tipo === 'llevar' ? 'Para llevar' : 'Mesa 4') + '</span><b>' + money(total()) + '</b></div>' +
+          '<div class="row"><span class="fine">' + (pago === 'linea' ? 'Pagado en línea' : 'Pagas en caja') + '</span><span class="mn-tag ' + (pago === 'linea' ? 'ok' : '') + '">' + (pago === 'linea' ? 'Pagado ✓' : 'Por pagar') + '</span></div>' +
+          '<button type="button" class="dlink newo">Hacer otro pedido</button>';
       }
+    }
+    function advance() {
+      clear();
+      tm.push(setTimeout(function () { est = 1; render(); }, 1300));
+      tm.push(setTimeout(function () { est = 2; render(); }, 2800));
     }
     slot.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b || !slot.contains(b)) return;
-      if (b.dataset.cat) { cat = b.dataset.cat; render(); }
+      if (b.dataset.tab) { tab = b.dataset.tab; render(); }
+      else if (b.dataset.cat) { cat = b.dataset.cat; render(); }
       else if (b.dataset.add) { var n = b.dataset.add; cart[n] = cart[n] || { q: 0, p: +b.dataset.p }; cart[n].q++; render(); }
-      else if (b.classList.contains('cartbar')) { view = 'summary'; showOver(); }
-      else if (b.classList.contains('sendwa')) { view = 'sent'; showOver(); }
-      else if (b.classList.contains('backm')) { if (view === 'sent') { cart = {}; } tm.forEach(clearTimeout); over.hidden = true; view = 'menu'; $('.phone', slot).classList.remove('wa'); render(); }
+      else if (b.dataset.tipo) { tipo = b.dataset.tipo; render(); }
+      else if (b.dataset.pago) { pago = b.dataset.pago; render(); }
+      else if (b.classList.contains('cartbar')) { view = 'checkout'; render(); }
+      else if (b.classList.contains('confirm')) { view = 'ticket'; est = 0; render(); advance(); }
+      else if (b.classList.contains('backm')) { view = 'menu'; render(); }
+      else if (b.classList.contains('newo')) { clear(); cart = {}; view = 'menu'; est = -1; render(); }
     });
-    function reset() { tm.forEach(clearTimeout); cat = names[0]; cart = {}; view = 'menu'; over.hidden = true; $('.phone', slot).classList.remove('wa'); render(); }
+    function reset() { clear(); tab = 'c'; cat = names[0]; cart = {}; view = 'menu'; tipo = 'mesa'; pago = 'caja'; est = -1; render(); }
     reset();
     return {
       reset: reset,
       steps: [
         { q: function () { return $('[data-add="Bandeja paisa"]', slot); }, w: 700 },
-        { q: function () { return $('[data-add="Bandeja paisa"]', slot); }, w: 600 },
         { q: function () { return $('[data-cat="Bebidas"]', slot); }, w: 800 },
-        { q: function () { return $('[data-add="Limonada de coco"]', slot); }, w: 900 },
-        { q: function () { return $('.cartbar', slot); }, w: 1400 },
-        { q: function () { return $('.sendwa', slot); }, w: 4200 }
+        { q: function () { return $('[data-add="Limonada de coco"]', slot); }, w: 800 },
+        { q: function () { return $('.cartbar', slot); }, w: 1100 },
+        { q: function () { return $('[data-pago="linea"]', slot); }, w: 800 },
+        { q: function () { return $('.confirm', slot); }, w: 3600 },
+        { q: function () { return $('[data-tab="n"]', slot); }, w: 3000 }
       ]
     };
   }
 
-  /* ---------- 2. Agenda (celular) ---------- */
+  /* ---------- 2. Agenda (celular) · igual a la app real: servicio, barbero con foto, día y hora ---------- */
   function agendaDemo(slot) {
-    var services = [['Corte clásico', 25000, '30 min'], ['Corte + barba', 40000, '50 min'], ['Barba', 18000, '20 min']];
+    var services = [['Corte clásico', 25000, '30 min', '1735150949646-f998a2061b82'], ['Corte + barba', 40000, '1 h', '1673265871836-71ccdd4eabbe'], ['Arreglo de barba', 18000, '30 min', '1559453252-1634e4c59f20'], ['Corte infantil', 20000, '30 min', '1758851604809-55716adef5e8']];
+    var pros = [['Juan Pablo', '1595152772835-219674b2a8a6'], ['Sebastián', '1607990281513-2c110a25bd8c'], ['Valentina', '1677331402102-60c7e54d58c2']];
     var slots = ['9:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00'];
-    var taken = { '11:00': ['Andrés R.', AV.a], '15:00': ['Camila T.', AV.b] };
+    var taken = { '11:00': ['Carlos M.', 0], '15:00': ['Mateo S.', 2] };
     var wd = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
     var days = [];
     for (var i = 1; days.length < 5; i++) { var d = new Date(); d.setDate(d.getDate() + i); if (d.getDay() !== 0) days.push({ l: wd[d.getDay()], n: d.getDate() }); }
-    var tab, sv, dy, hr, done;
+    var tab, sv, pr, dy, hr, done;
     slot.innerHTML = phone(
-      '<div class="cover sm"><span class="mk lg">DC</span>' + im('1792735207154-5af8a6e4d1a9', 560, 200, 'cimg') + '<div class="cov"><b>Barbería Don Corte</b><span><i class="dot"></i>Con Andrés · reserva en 20 segundos</span></div></div>' +
+      '<div class="cover sm"><span class="mk lg">BC</span>' + im('1593702275687-f8b402bf1fb5', 560, 200, 'cimg') + '<div class="cov"><b>Barbería Central</b><span><i class="dot"></i>Reserva en 20 segundos, 24/7</span></div></div>' +
       '<div class="seg2 wide"><button type="button" class="chipb" data-tab="c">Cliente</button><button type="button" class="chipb" data-tab="n">Negocio</button></div>' +
       '<div class="ph-body"></div><div class="ph-foot"></div><div class="ph-over" hidden></div>');
     var body = $('.ph-body', slot), foot = $('.ph-foot', slot), over = $('.ph-over', slot);
@@ -156,24 +182,27 @@
       $$('[data-tab]', slot).forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
       over.hidden = true; foot.hidden = false;
       if (tab === 'c') {
-        body.innerHTML = '<b class="ot">Reserva tu cita</b>' +
-          services.map(function (s, i) { return '<button type="button" class="row opt' + (sv === i ? ' on' : '') + '" data-sv="' + i + '"><span><b>' + s[0] + '</b><br><span class="fine">' + s[2] + '</span></span><span class="fine">' + money(s[1]) + '</span></button>'; }).join('') +
+        body.innerHTML =
+          services.map(function (s, i) { return '<button type="button" class="row opt ag-sv' + (sv === i ? ' on' : '') + '" data-sv="' + i + '">' + im(s[3], 80, 80, 'ag-th') + '<span class="ag-m"><b>' + s[0] + '</b><span class="fine">' + s[2] + '</span></span><span class="fine">' + money(s[1]) + '</span></button>'; }).join('') +
+          '<div class="ag-pros">' + pros.map(function (p, i) { return '<button type="button" class="chipb ag-pro' + (pr === i ? ' on' : '') + '" data-pr="' + i + '">' + avatar(p[1]) + p[0] + '</button>'; }).join('') + '</div>' +
           '<div class="days">' + days.map(function (d, i) { return '<button type="button" class="chipb day' + (dy === i ? ' on' : '') + '" data-dy="' + i + '"><small>' + d.l + '</small><b>' + d.n + '</b></button>'; }).join('') + '</div>' +
           '<div class="slots">' + slots.map(function (h) {
             var t = taken[h]; return '<button type="button" class="chipb sl' + (hr === h ? ' on' : '') + '" data-hr="' + h + '"' + (t ? ' disabled' : '') + '>' + h + '</button>';
           }).join('') + '</div>';
-        var ok = sv != null && dy != null && hr;
+        var ok = sv != null && pr != null && dy != null && hr;
         foot.innerHTML = '<button type="button" class="dbtn conf"' + (ok ? '' : ' disabled') + '>Confirmar cita</button>';
         if (done) {
           over.hidden = false;
-          over.innerHTML = '<div class="check"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b class="ot" style="text-align:center">¡Cita confirmada!</b><div class="row" style="justify-content:center;text-align:center">' + services[sv][0] + '<br>' + days[dy].l + ' ' + days[dy].n + ' · ' + hr + '</div><div class="bubble in" style="align-self:stretch;max-width:none">Hola, te recordamos tu cita de mañana a las ' + hr + '. Responde 1 para confirmar.<span class="hr">8:00</span></div><button type="button" class="dlink again">Reservar otra</button>';
+          over.innerHTML = '<div class="check"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b class="ot" style="text-align:center">¡Cita confirmada!</b>' +
+            '<div class="row ag-ok">' + avatar(pros[pr][1]) + '<span><b>' + services[sv][0] + '</b><br><span class="fine">Con ' + pros[pr][0] + ' · ' + days[dy].l + ' ' + days[dy].n + ' · ' + hr + '</span></span></div>' +
+            '<div class="bubble in" style="align-self:stretch;max-width:none">Te llega la confirmación y un recordatorio antes de tu cita. Si no puedes ir, la cancelas desde el mismo enlace.</div><button type="button" class="dlink again">Reservar otra</button>';
         }
       } else {
         foot.innerHTML = ''; foot.hidden = true;
         var when = done ? days[dy].l + ' ' + days[dy].n : days[0].l + ' ' + days[0].n;
-        body.innerHTML = '<b class="ot">Agenda · ' + when + '</b>' + slots.map(function (h) {
+        body.innerHTML = '<b class="ot">Agenda · ' + when + '</b><div class="ag-pros">' + pros.map(function (p) { return '<span class="chipb ag-pro">' + avatar(p[1]) + p[0] + '</span>'; }).join('') + '</div>' + slots.map(function (h) {
           var who = taken[h], me = done && hr === h;
-          var inner = me ? avatar(AV.c) + '<span><b>Cliente nuevo</b> · ' + services[sv][0] + '</span>' : (who ? avatar(who[1]) + '<span>' + who[0] + ' · reservado</span>' : '<span class="av empty"></span><span class="fine">Libre</span>');
+          var inner = me ? avatar(pros[pr][1]) + '<span><b>Cliente nuevo</b> · ' + services[sv][0] + '<br><span class="fine">con ' + pros[pr][0] + '</span></span>' : (who ? avatar(pros[who[1]][1]) + '<span>' + who[0] + '<br><span class="fine">con ' + pros[who[1]][0] + '</span></span>' : '<span class="av empty"></span><span class="fine">Libre</span>');
           return '<div class="row slotr' + (me ? ' hl' : '') + '"><span class="fine tm">' + h + '</span><span class="who">' + inner + '</span></div>';
         }).join('');
       }
@@ -182,20 +211,22 @@
       var b = e.target.closest('button'); if (!b || b.disabled) return;
       if (b.dataset.tab) { tab = b.dataset.tab; render(); }
       else if (b.dataset.sv) { sv = +b.dataset.sv; render(); }
+      else if (b.dataset.pr) { pr = +b.dataset.pr; render(); }
       else if (b.dataset.dy) { dy = +b.dataset.dy; render(); }
       else if (b.dataset.hr) { hr = b.dataset.hr; render(); }
       else if (b.classList.contains('conf')) { done = true; render(); }
-      else if (b.classList.contains('again')) { sv = dy = hr = null; done = false; render(); }
+      else if (b.classList.contains('again')) { sv = pr = dy = hr = null; done = false; render(); }
     });
-    function reset() { tab = 'c'; sv = dy = hr = null; done = false; render(); }
+    function reset() { tab = 'c'; sv = pr = dy = hr = null; done = false; render(); }
     reset();
     return {
       reset: reset,
       steps: [
         { q: function () { return $('[data-sv="1"]', slot); }, w: 700 },
+        { q: function () { return $('[data-pr="1"]', slot); }, w: 700 },
         { q: function () { return $('[data-dy="1"]', slot); }, w: 700 },
         { q: function () { return $('[data-hr="10:00"]', slot); }, w: 800 },
-        { q: function () { return $('.conf', slot); }, w: 2200 },
+        { q: function () { return $('.conf', slot); }, w: 2400 },
         { q: function () { return $('[data-tab="n"]', slot); }, w: 3000 }
       ]
     };
@@ -259,37 +290,42 @@
     return '<svg viewBox="0 0 200 120" class="car" aria-hidden="true"><path d="' + roof + '" fill="' + color + '"/><path d="' + (tall ? 'M62 40 L124 40 L142 68 L56 68 Z' : 'M68 52 L118 52 L140 74 L58 74 Z') + '" fill="rgba(255,255,255,.55)"/><circle cx="58" cy="100" r="14" fill="#10161d"/><circle cx="146" cy="100" r="14" fill="#10161d"/><circle cx="58" cy="100" r="6" fill="#9aa7b5"/><circle cx="146" cy="100" r="6" fill="#9aa7b5"/></svg>';
   }
   function catalogoDemo(slot) {
+    /* inventario real del demo AutoMax Cali */
+    var ase = { l: ['Laura Gómez', AV.b], a: ['Andrés Ríos', AV.a], c: ['Camila Torres', AV.c] };
     var cars = [
-      { n: 'Sedán compacto', t: 'Sedán', y: 2021, km: 38000, p: 62900000, c: '#4E9BE0', f: '1758179128122-6079c9cb3e4e', tr: 'Automático', fu: 'Gasolina' },
-      { n: 'SUV familiar', t: 'SUV', y: 2019, km: 61000, p: 78500000, c: '#E0734E', tall: 1, f: '1658988297153-e173ba9c490d', tr: 'Automático', fu: 'Gasolina' },
-      { n: 'Camioneta 4x4', t: 'Camioneta', y: 2018, km: 84000, p: 96000000, c: '#6C7A89', tall: 1, f: '1551830820-330a71b99659', tr: 'Mecánico', fu: 'Diésel' },
-      { n: 'Sedán ejecutivo', t: 'Sedán', y: 2022, km: 21000, p: 74000000, c: '#2F3E4E', f: '1773635193752-aa8b5dccd3e6', tr: 'Automático', fu: 'Híbrido' },
-      { n: 'SUV compacta', t: 'SUV', y: 2022, km: 18000, p: 89900000, c: '#3FB89B', tall: 1, f: '1748214547306-360d11024747', tr: 'Automático', fu: 'Gasolina' },
-      { n: 'Camioneta doble cabina', t: 'Camioneta', y: 2020, km: 47000, p: 112000000, c: '#C9A24E', tall: 1, f: '1605504835488-e8c6d37beb43', tr: 'Mecánico', fu: 'Diésel' }
+      { n: 'Mazda CX-5 Touring', t: 'SUV', y: 2021, km: 45000, p: 104000000, c: '#4E9BE0', tall: 1, f: '1565043762739-73ca9d0e0c77', tr: 'Automática', fu: 'Gasolina', as: 'a', dest: 1 },
+      { n: 'Mazda 3 Grand Touring', t: 'Sedán', y: 2022, km: 31000, p: 89500000, c: '#2F3E4E', f: '1565043666747-69f6646db940', tr: 'Automática', fu: 'Gasolina', as: 'l' },
+      { n: 'BMW X3 xDrive30i', t: 'SUV', y: 2020, km: 52000, p: 159000000, c: '#1c2530', tall: 1, f: '1574023240744-64c47c8c0676', tr: 'Automática', fu: 'Gasolina', as: 'l' },
+      { n: 'Toyota Fortuner SRV', t: 'SUV', y: 2019, km: 78000, p: 148000000, c: '#C9C9C9', tall: 1, f: '1697652169110-558fd666a520', tr: 'Automática', fu: 'Diésel', as: 'c' },
+      { n: 'Kia Sportage Zenith', t: 'SUV', y: 2023, km: 18000, p: 118000000, c: '#6C7A89', tall: 1, f: '1714703394111-a4ef8bfc750f', tr: 'Automática', fu: 'Gasolina', as: 'a' },
+      { n: 'Chevrolet Onix Turbo', t: 'Sedán', y: 2022, km: 26000, p: 63500000, c: '#C0392B', f: '1697838081359-8433125b77e9', tr: 'Mecánica', fu: 'Gasolina', as: 'c' },
+      { n: 'Renault Duster Intens', t: 'SUV', y: 2021, km: 41000, p: 72000000, c: '#E0734E', tall: 1, f: '1658988297153-e173ba9c490d', tr: 'Mecánica', fu: 'Gasolina', as: 'l', vend: 1 }
     ];
-    var types = ['Todos', 'Sedán', 'SUV', 'Camioneta'];
+    var types = ['Todos', 'Sedán', 'SUV'];
     var ft, so, open;
     function num(n) { return n.toLocaleString('es-CO'); }
-    slot.innerHTML = browser('tu-catalogo.devans.online', biz('AM', 'AutoMax Cali', 'Usados certificados', AV.b, 'Laura Gómez', 'Asesora comercial') + '<div class="cbody"></div><div class="toast" hidden></div>');
+    slot.innerHTML = browser('3v4n5.github.io/catalogo-saas/?n=demo-autos-devans', biz('AM', 'AutoMax Cali', 'Usados certificados · 3 asesores', AV.b, 'Laura Gómez', 'Asesora comercial') + '<div class="cbody"></div><div class="toast" hidden></div>');
     var body = $('.cbody', slot), toast = $('.toast', slot);
     function bg(c) { return 'background:linear-gradient(135deg,' + c.c + '22,' + c.c + '44)'; }
     function render() {
       toast.hidden = true;
       if (open != null) {
-        var c = cars[open];
+        var c = cars[open], A = ase[c.as];
         body.innerHTML = '<button type="button" class="dlink back">← Volver al catálogo</button><div class="big" style="' + bg(c) + '">' + carSvg(c.c, c.tall) + im(c.f, 960, 540, 'pimg') + '</div>' +
           '<div class="thumbs">' + ['20% 60%', '75% 45%', '50% 90%'].map(function (o) { return '<span class="th" style="' + bg(c) + '">' + im(c.f, 360, 220, 'pimg', 'transform-origin:' + o) + '</span>'; }).join('') + '</div>' +
           '<div class="row"><b>' + c.n + '</b><b>' + money(c.p) + '</b></div><div class="chipsr"><span class="tag dr">' + c.y + '</span><span class="tag dr">' + num(c.km) + ' km</span><span class="tag dr">' + c.tr + '</span><span class="tag dr">' + c.fu + '</span></div>' +
-          '<button type="button" class="dbtn interest">Me interesa → WhatsApp</button>';
+          '<div class="row ct-ase"><span class="av">' + im(A[1], 64, 64) + '</span><span><b>' + A[0] + '</b><br><span class="fine">Te atiende este vehículo</span></span></div>' +
+          '<button type="button" class="dbtn interest">Escribirle a ' + A[0].split(' ')[0] + ' por WhatsApp</button>';
         return;
       }
       var items = cars.map(function (c, i) { c.i = i; return c; }).filter(function (c) { return ft === 'Todos' || c.t === ft; });
       if (so === 'p') items.sort(function (a, b) { return a.p - b.p; });
       if (so === 'y') items.sort(function (a, b) { return b.y - a.y; });
-      body.innerHTML = '<div class="chipsr">' + types.map(function (t) { return '<button type="button" class="chipb' + (ft === t ? ' on' : '') + '" data-ft="' + t + '">' + t + '</button>'; }).join('') + '</div>' +
-        '<div class="chipsr"><span class="fine">Ordenar:</span><button type="button" class="chipb' + (so === 'p' ? ' on' : '') + '" data-so="p">Menor precio</button><button type="button" class="chipb' + (so === 'y' ? ' on' : '') + '" data-so="y">Más nuevos</button></div>' +
+      items.sort(function (a, b) { return (a.vend || 0) - (b.vend || 0); });
+      body.innerHTML = '<div class="chipsr">' + types.map(function (t) { return '<button type="button" class="chipb' + (ft === t ? ' on' : '') + '" data-ft="' + t + '">' + t + '</button>'; }).join('') +
+        '<span class="fine" style="margin-left:6px">Ordenar:</span><button type="button" class="chipb' + (so === 'p' ? ' on' : '') + '" data-so="p">Menor precio</button><button type="button" class="chipb' + (so === 'y' ? ' on' : '') + '" data-so="y">Más nuevos</button></div>' +
         '<div class="cgrid">' + items.map(function (c) {
-          return '<button type="button" class="ccard" data-open="' + c.i + '"><span class="pic" style="' + bg(c) + '">' + carSvg(c.c, c.tall) + im(c.f, 520, 325, 'pimg') + '</span><b>' + c.n + '</b><span class="fine">' + c.y + ' · ' + num(c.km) + ' km</span><span class="pr">' + money(c.p) + '</span></button>';
+          return '<button type="button" class="ccard' + (c.vend ? ' ct-vend' : '') + '" data-open="' + c.i + '"' + (c.vend ? ' disabled' : '') + '><span class="pic" style="' + bg(c) + '">' + carSvg(c.c, c.tall) + im(c.f, 520, 325, 'pimg') + (c.dest ? '<span class="ct-badge">Destacado</span>' : '') + (c.vend ? '<span class="ct-badge sold">Vendido</span>' : '') + '</span><b>' + c.n + '</b><span class="fine">' + c.y + ' · ' + num(c.km) + ' km</span><span class="pr">' + money(c.p) + '</span></button>';
         }).join('') + '</div>';
     }
     slot.addEventListener('click', function (e) {
@@ -298,7 +334,7 @@
       else if (b.dataset.so) { so = so === b.dataset.so ? null : b.dataset.so; render(); }
       else if (b.dataset.open) { open = +b.dataset.open; render(); }
       else if (b.classList.contains('back')) { open = null; render(); }
-      else if (b.classList.contains('interest')) { toast.hidden = false; toast.textContent = 'Se abre WhatsApp con Laura, tu asesora, y este vehículo ya mencionado.'; }
+      else if (b.classList.contains('interest')) { var A = ase[cars[open].as]; toast.hidden = false; toast.textContent = 'Se abre WhatsApp con ' + A[0] + ' y este vehículo ya mencionado en el mensaje.'; }
     });
     function reset() { ft = 'Todos'; so = null; open = null; render(); }
     reset();
@@ -307,12 +343,42 @@
       steps: [
         { q: function () { return $('[data-ft="SUV"]', slot); }, w: 1000 },
         { q: function () { return $('[data-so="p"]', slot); }, w: 1000 },
-        { q: function () { return $('[data-open]', slot); }, w: 1600 },
+        { q: function () { return $('[data-open]:not([disabled])', slot); }, w: 1600 },
         { q: function () { return $('.interest', slot); }, w: 2200 },
         { q: function () { return $('.back', slot); }, w: 1200 }
       ]
     };
   }
+
+  /* estilos propios de estas demos (no dependen de styles.css) */
+  (function () {
+    if (document.getElementById('demo-css')) return;
+    var st = document.createElement('style'); st.id = 'demo-css';
+    st.textContent = [
+      '.demo .mn-tag{display:inline-block;width:max-content;font:600 10.5px Inter,sans-serif;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-text,var(--accent));margin-top:2px}',
+      '.demo .mn-tag.ok{background:rgba(52,211,153,.16);color:#34d399}',
+      '.demo .mn-code{display:block;text-align:center;font:700 44px "Space Grotesk",sans-serif;letter-spacing:-.02em;line-height:1}',
+      '.demo .mn-steps{display:flex;justify-content:space-between;gap:4px;font-size:11px;color:var(--muted)}',
+      '.demo .mn-steps span{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}',
+      '.demo .mn-steps i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line2);transition:.3s}',
+      '.demo .mn-steps .ok{color:var(--text)}.demo .mn-steps .ok i{background:var(--accent);border-color:var(--accent)}',
+      '.demo .mn-steps .now{color:var(--text);font-weight:600}.demo .mn-steps .now i{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent);animation:mnp 1s infinite}',
+      '@keyframes mnp{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 10%,transparent)}}',
+      '.demo .mn-ready{align-self:stretch;max-width:none;text-align:center;animation:mnr .5s ease-out}',
+      '@keyframes mnr{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}',
+      '.demo .mn-kpi{display:grid;grid-template-columns:1fr 1fr;gap:6px}.demo .mn-kpi span{border:1px solid var(--line);border-radius:10px;padding:7px 9px}.demo .mn-kpi b{display:block;font:700 16px "Space Grotesk",sans-serif}.demo .mn-kpi small{font-size:10.5px;color:var(--muted)}',
+      '.demo .mn-col{display:flex;flex-direction:column;gap:5px}.demo .mn-ch{font-size:12px}.demo .mn-ch i{font-style:normal;color:var(--muted);font-weight:500}',
+      '.demo .mn-tk{border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:9px;padding:6px 9px;font-size:12px;display:flex;flex-direction:column;gap:1px}.demo .mn-tk small{color:var(--muted);font-size:10.5px}',
+      '.demo .mn-tk.hl{border-color:var(--accent);border-left-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);animation:hl .8s ease-out}',
+      '.demo .row.ag-sv{display:flex;align-items:center;gap:9px;padding:6px 9px}.demo .ag-th{width:36px;height:36px;border-radius:8px;object-fit:cover;flex:none}.demo .ag-m{flex:1;display:flex;flex-direction:column;line-height:1.2}',
+      '.demo .ag-pros{display:flex;gap:5px;flex-wrap:wrap}.demo .chipb.ag-pro{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 3px}.demo .ag-pro .av{width:22px;height:22px}',
+      '.demo .row.ag-ok{display:flex;align-items:center;gap:10px;justify-content:flex-start}',
+      '.demo .ct-ase{display:flex;align-items:center;gap:10px;justify-content:flex-start}',
+      '.demo .pic{position:relative}.demo .ct-badge{position:absolute;left:6px;top:6px;z-index:2;font:600 10px Inter,sans-serif;padding:2px 7px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}',
+      '.demo .ct-badge.sold{background:#0A0E13;color:#fff}.demo .ccard.ct-vend{opacity:.55;cursor:default}'
+    ].join('\n');
+    document.head.appendChild(st);
+  })();
 
   var BUILD = { menu: menuDemo, agenda: agendaDemo, talleres: tallerDemo, catalogo: catalogoDemo };
 
