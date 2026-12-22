@@ -7,6 +7,8 @@ var PAY={
  // 'inicio-m':'', 'inicio-y':'', 'negocio-m':'', 'negocio-y':'', 'pro-m':'', 'pro-y':''
 };
 var WA='573127921501';
+// Registro real de cada servicio (abre «Crear cuenta» con los datos ya llenos)
+var PANEL={catalogo:'https://3v4n5.github.io/catalogo-saas/panel.html',menu:'https://3v4n5.github.io/menu-saas/panel.html',agenda:'https://3v4n5.github.io/agenda-saas/panel.html',talleres:'https://3v4n5.github.io/talleres-saas/panel.html'};
 var fmt=function(n){return '$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
 // ---- Toggle mensual / anual (precios.html) ----
 var seg=d.querySelectorAll('[data-cycle]');
@@ -42,16 +44,13 @@ if(f&&window.PLANS){
   var err=d.getElementById('err'),v=function(n){return (f[n].value||'').trim()};
   var bad='';
   if(!v('nombre')||!v('negocio'))bad='Escribe tu nombre y el de tu negocio.';
-  else if(v('whatsapp').replace(/\D/g,'').length<10)bad='Revisa tu número de WhatsApp (10 dígitos).';
   else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))bad='Revisa tu correo.';
   else if(!f.acepto.checked)bad='Debes aceptar los términos para continuar.';
   if(bad){err.textContent=bad;err.hidden=false;return}
   err.hidden=true;
-  var key=f.plan.value+'-'+f.ciclo.value,url=PAY[key];
-  if(url){location.href=url+(url.indexOf('?')>-1?'&':'?')+'payer_email='+encodeURIComponent(v('email'));return}
-  var p=PLANS[f.plan.value],c=f.ciclo.value==='y'?'anual':'mensual',s=f.servicio.options[f.servicio.selectedIndex].text;
-  var m='Hola Evans, quiero iniciar mi mes gratis.\nServicio: '+s+'\nPlan: '+p.name+' ('+c+')\nNegocio: '+v('negocio')+'\nNombre: '+v('nombre')+'\nCiudad: '+v('ciudad')+'\nCorreo: '+v('email')+'\nWhatsApp: '+v('whatsapp');
-  location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+  var q2=new URLSearchParams({registro:'1',plan:f.plan.value==='inicio'?'esencial':f.plan.value,ciclo:f.ciclo.value,nombre:v('nombre'),negocio:v('negocio'),email:v('email')});
+  try{if(window.fbq)fbq('track','Lead',{content_name:f.servicio.value})}catch(x){}
+  location.href=(PANEL[f.servicio.value]||PANEL.catalogo)+'?'+q2.toString();
  });
 }
 })();

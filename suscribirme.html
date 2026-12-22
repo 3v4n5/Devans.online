@@ -41,7 +41,7 @@
 <section class="sh hero"><div class="wrap" style="grid-template-columns:1fr"><div style="max-width:640px">
 <a class="crumb" href="precios.html">← Ver planes</a><br>
 <h1 style="font-size:clamp(32px,4.4vw,52px)">Empieza tu mes gratis.</h1>
-<p class="lede">Completa tus datos. Hoy no se cobra nada: si no te gusta en la prueba, cancelas y no pagas.</p></div></div></section>
+<p class="lede">Crea tu cuenta y úsalo 30 días con todas las funciones. Sin tarjeta: si te sirve, al final pagas tu plan desde tu panel.</p></div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap sub-grid">
 <form id="subform" class="form" novalidate>
 <div class="g2"><label>Servicio<select name="servicio" required><option value="catalogo">Catálogo con panel de gestión</option><option value="menu">Menú digital y pedidos por WhatsApp</option><option value="agenda">Agenda con autogestión y reservas en línea</option><option value="talleres">Órdenes de servicio y cotizaciones para talleres</option></select></label>
@@ -51,21 +51,19 @@
 <label><input type="radio" name="ciclo" value="y"> Anual <em>2 meses gratis</em></label></fieldset>
 <div class="g2"><label>Tu nombre<input name="nombre" autocomplete="name" required></label>
 <label>Nombre del negocio<input name="negocio" autocomplete="organization" required></label></div>
-<div class="g2"><label>WhatsApp<input name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="3XX XXX XXXX" required></label>
-<label>Correo<input name="email" type="email" autocomplete="email" required></label></div>
-<label>Ciudad<input name="ciudad" value="Cali" autocomplete="address-level2" required></label>
-<label class="chk"><input type="checkbox" name="acepto" required> Acepto los <a href="terminos.html" target="_blank" rel="noopener">términos y la política de datos</a> y entiendo que no se cobra nada durante el mes de prueba.</label>
+<label>Correo<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+<label class="chk"><input type="checkbox" name="acepto" required> Acepto los <a href="terminos.html" target="_blank" rel="noopener">términos y la política de datos</a> y entiendo que durante el mes de prueba no se cobra nada.</label>
 <p class="err" id="err" role="alert" hidden></p>
-<button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Iniciar mi mes gratis</button>
-<p class="fine" style="margin:0">Tus datos de tarjeta los ingresas en la pasarela de pago segura, nunca en esta página.</p>
+<button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Crear mi cuenta gratis</button>
+<p class="fine" style="margin:0">En el siguiente paso eliges tu contraseña y entras a tu panel. No pedimos tarjeta.</p>
 </form>
 <aside class="sum" aria-live="polite"><h3>Tu resumen</h3>
 <div class="row"><span>Plan</span><b id="s-plan">Negocio</b></div>
 <div class="row"><span>Hoy pagas</span><b>$0</b></div>
-<div class="row"><span>Después de 30 días</span><b id="s-after"></b></div>
+<div class="row"><span>Si sigues, después de 30 días</span><b id="s-after"></b></div>
 <p class="fine" id="s-note"></p>
-<ul class="tick"><li>Cancelas cuando quieras</li><li>Sin permanencia</li><li>Aviso 3 días antes del primer cobro</li></ul></aside>
+<ul class="tick"><li>Sin tarjeta para empezar</li><li>Te avisamos por correo antes de que termine la prueba</li><li>Pagas desde tu panel con Wompi: tarjeta, PSE o Nequi</li><li>Sin permanencia</li></ul></aside>
 </div></section>
 </main><footer class="foot"><div class="wrap"><span>© 2026 Devans · Evans R. Mondragon · Cali, Valle del Cauca</span><span class="ln"><a href="precios.html">Precios</a><a href="terminos.html">Términos</a><a href="https://perfil.devans.online">Perfil</a><a href="https://github.com/3v4n5">GitHub</a><a href="https://www.linkedin.com/in/evans-ricardo-mondragon-perez-7ba05b208">LinkedIn</a></span></div></footer>
-<script>window.PLANS={"inicio": {"name": "Esencial", "m": 49000, "y": 490000}, "negocio": {"name": "Negocio", "m": 89000, "y": 890000}, "pro": {"name": "Pro", "m": 149000, "y": 1490000}};</script><script src="app.js"></script><script src="pricing.js"></script>
+<script>window.PLANS={"inicio": {"name": "Esencial", "m": 49000, "y": 490000}, "negocio": {"name": "Negocio", "m": 89000, "y": 890000}, "pro": {"name": "Pro", "m": 149000, "y": 1490000}};</script><script src="app.js"></script><script src="pricing.js?v=2"></script>
 </body></html>
