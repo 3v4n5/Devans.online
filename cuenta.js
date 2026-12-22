@@ -10,6 +10,7 @@
     catalogo: SVG('<path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.65 5H8.4a2 2 0 0 0-1.9 1.26L5 10 3 8"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M7 14h.01M17 14h.01M5 18v2M19 18v2"/>'),
     agenda: SVG('<path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>'),
     menu: SVG('<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>'),
+    talleres: SVG('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'),
   };
   /* Unsplash sirve cada foto en el ancho que se pida: se arma un srcset para que cada pantalla baje la nitidez que necesita */
   const ANCHOS = [480, 800, 1200, 1600, 2400];
@@ -23,6 +24,7 @@
     catalogo: { n: 'Catálogo de vehículos', ic: '🚗', repo: 'catalogo-saas', demo: 'demo-autos-devans', img: 'https://images.unsplash.com/photo-1574023240744-64c47c8c0676', uso: 'vehículos', pag: 'servicio-catalogo.html', txt: 'Tu inventario con fotos, fichas y asesores, listo para compartir por WhatsApp.' },
     agenda: { n: 'Agenda de citas', ic: '📅', repo: 'agenda-saas', demo: 'demo-barberia-devans', img: 'https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5', uso: 'citas (30 días)', pag: 'servicio-agenda.html', txt: 'Reservas en línea 24/7, profesionales, horarios y recordatorios.' },
     menu: { n: 'Menú digital', ic: '🍽️', repo: 'menu-saas', demo: 'demo-restaurante-devans', img: 'https://images.unsplash.com/photo-1702827495434-629df15aa136', uso: 'platos', pag: 'servicio-menu.html', txt: 'Carta con QR, pedidos con ticket, cuentas por mesa y pago en línea.' },
+    talleres: { n: 'Órdenes para talleres', ic: '🔧', repo: 'talleres-saas', demo: 'demo-taller-devans', img: 'https://images.unsplash.com/photo-1625047509168-a7026f36de04', uso: 'órdenes (30 días)', pag: 'servicio-talleres.html', txt: 'Órdenes de servicio, cotizaciones que el cliente aprueba y seguimiento por WhatsApp.' },
   };
   const NIV = { esencial: { n: 'Esencial', m: 49000 }, negocio: { n: 'Negocio', m: 89000 }, pro: { n: 'Pro', m: 149000 } };
   const KS = 'devans-cuenta-sesion';

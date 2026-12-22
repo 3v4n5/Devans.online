@@ -233,19 +233,19 @@
   }
 
   /* ---------- 3. Taller (navegador) ---------- */
-  var MOTO = ['1636761358757-0a616eb9e17e', '1636761358772-798789548d25', '1636761358760-101cabeeb699'];
+  var MOTO = ['1486262715619-67b85e0b08d3', '1625047509168-a7026f36de04', '1580273916550-e323be2ae537'];  /* fotos del demo real Motores del Valle */
   function tallerDemo(slot) {
-    var stages = ['Recibido', 'Diagnóstico', 'Cotizado', 'En reparación', 'Listo'];
-    var actions = ['Registrar diagnóstico', 'Enviar cotización por WhatsApp', 'Simular aprobación del cliente', 'Marcar como listo', 'Cliente avisado'];
+    var stages = ['Recibido', 'Diagnóstico', 'Cotización lista', 'En reparación', 'Listo'];
+    var actions = ['Registrar diagnóstico', 'Enviar enlace con la cotización', 'Cliente aprueba desde su celular', 'Marcar como listo y avisar', 'Cliente avisado'];
     var chat = [
-      { t: 'note', m: 'Diagnóstico registrado con 3 fotos del ingreso.' },
-      { t: 'out', m: 'Hola, tu cotización está lista: revisión $40.000 + repuestos $145.000 = $185.000. ¿La aprobamos?', h: '10:12 ✓✓' },
-      { t: 'in', m: 'Aprobada, adelante.', h: '10:19' },
-      { t: 'out', m: 'Tu moto está lista para recoger. ¡Gracias!', h: '16:40 ✓✓' }
+      { t: 'note', m: 'Diagnóstico: pastillas delanteras al límite y discos con desgaste. 3 fotos.' },
+      { t: 'out', m: 'Hola Pedro, ya está la cotización de HTX482 ($345.000). Revísala y apruébala aquí: talleres…/orden', h: '10:12 ✓✓' },
+      { t: 'note', m: '✓ Pedro aprobó la cotización desde su celular · 10:19' },
+      { t: 'out', m: 'Hola Pedro, HTX482 está listo para entregar. Puedes pasar por él.', h: '16:40 ✓✓' }
     ];
     var stg, tab;
     slot.innerHTML = browser('tu-taller.devans.online',
-      biz('MR', 'Motos El Rayo', 'Taller de motos · Cali', AV.a, 'Jhon M.', 'Jefe de taller') + '<div class="seg2 wide"><button type="button" class="chipb" data-tab="p">Panel del taller</button><button type="button" class="chipb" data-tab="c">Lo que ve el cliente</button></div><div class="tbody"></div>');
+      biz('MV', 'Motores del Valle', 'Carros y motos · Cali', AV.a, 'Jhon Fredy', 'Jefe de taller') + '<div class="seg2 wide"><button type="button" class="chipb" data-tab="p">Panel del taller</button><button type="button" class="chipb" data-tab="c">Lo que ve el cliente</button></div><div class="tbody"></div>');
     var tb = $('.tbody', slot);
     function stepper(n) {
       return '<div class="stp">' + stages.map(function (s, i) { return '<div class="st' + (i < n ? ' d' : '') + (i === n ? ' c' : '') + '"><i>' + (i < n ? '✓' : i + 1) + '</i><span>' + s + '</span></div>'; }).join('') + '</div>';
@@ -254,15 +254,15 @@
       $$('[data-tab]', slot).forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
       if (tab === 'p') {
         var log = chat.slice(0, stg).map(function (c) { return '<div class="bubble ' + c.t + '">' + c.m + (c.h ? '<span class="hr">' + c.h + '</span>' : '') + '</div>'; }).join('');
-        tb.innerHTML = '<div class="row item">' + im(MOTO[0], 120, 120, 'thumb') + '<span class="meta"><b>Orden #001 · Moto 200 cc</b><span class="fine d">Placa ABC12D · ingresó hoy 8:40</span></span><span class="tag ok">' + stages[stg] + '</span></div>' + stepper(stg) +
+        tb.innerHTML = '<div class="row item">' + im(MOTO[0], 120, 120, 'thumb') + '<span class="meta"><b>OT-0006 · Mazda 3 2019</b><span class="fine d">Placa HTX482 · Pedro Gómez · hoy 8:40</span></span><span class="tag ok">' + stages[stg] + '</span></div>' + stepper(stg) +
           '<button type="button" class="dbtn act"' + (stg === 4 ? ' disabled' : '') + '>' + actions[stg] + '</button>' +
-          '<div class="shots"><span class="fine">Fotos del ingreso</span>' + MOTO.map(function (m) { return im(m, 200, 130, 'sh'); }).join('') + '</div>' +
+          '<div class="shots"><span class="fine">Fotos del trabajo (el cliente las ve)</span>' + MOTO.map(function (m) { return im(m, 200, 130, 'sh'); }).join('') + '</div>' +
           '<div class="chatbox">' + (log || '<span class="fine">Los mensajes con tu cliente aparecen aquí.</span>') + '</div>' +
-          '<div class="row mini"><span>#002 · Celular · Pantalla</span><span class="tag dr">Diagnóstico</span></div><div class="row mini"><span>#003 · Portátil · No enciende</span><span class="tag dr">Recibido</span></div>';
+          '<div class="row mini"><span>OT-0007 · Yamaha NMAX · No prende</span><span class="tag dr">Diagnóstico</span></div><div class="row mini"><span>OT-0008 · Toyota Hilux · Suspensión</span><span class="tag dr">Recibido</span></div>';
         var cb = $('.chatbox', slot); cb.scrollTop = cb.scrollHeight;
       } else {
-        tb.innerHTML = '<div class="dhero">' + im(MOTO[1], 900, 360, 'himg') + '<div class="cov"><b>Tu moto · Orden #001</b><span>Motos El Rayo · actualizado hoy</span></div></div>' + stepper(stg) +
-          '<div class="bubble in" style="align-self:stretch;max-width:none">' + (stg === 4 ? 'Tu moto está lista para recoger.' : (stg === 3 ? 'Estamos reparando tu moto.' : (stg === 2 ? 'Tienes una cotización por aprobar en WhatsApp.' : 'Recibimos tu moto, ya la estamos revisando.'))) + '</div>' +
+        tb.innerHTML = '<div class="dhero">' + im(MOTO[1], 900, 360, 'himg') + '<div class="cov"><b>Mazda 3 · OT-0006</b><span>Motores del Valle · actualizado hoy</span></div></div>' + stepper(stg) +
+          '<div class="bubble in" style="align-self:stretch;max-width:none">' + (stg === 4 ? 'Tu vehículo está listo para entregar.' : (stg === 3 ? 'Aprobaste la cotización. Diego está trabajando en tu vehículo.' : (stg === 2 ? 'Cotización: pastillas $185.000 · discos $90.000 · mano de obra $70.000 = <b>$345.000</b><br><span class="dbtn" style="display:inline-block;margin-top:8px">Aprobar $345.000</span>' : 'Recibimos tu vehículo, ya lo estamos revisando.'))) + '</div>' +
           '<div class="hist">' + stages.slice(0, stg + 1).map(function (n, i) { return '<div class="h"><i></i><b>' + n + '</b><span class="fine">' + ['8:40', '10:05', '10:12', '10:19', '16:40'][i] + '</span></div>'; }).reverse().join('') + '</div><div class="fine">Sin llamar al taller: el estado se actualiza solo.</div>';
       }
     }
