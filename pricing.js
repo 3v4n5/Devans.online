@@ -49,8 +49,9 @@ if(f&&window.PLANS){
   if(bad){err.textContent=bad;err.hidden=false;return}
   err.hidden=true;
   var q2=new URLSearchParams({registro:'1',plan:f.plan.value==='inicio'?'esencial':f.plan.value,ciclo:f.ciclo.value,nombre:v('nombre'),negocio:v('negocio'),email:v('email')});
-  try{if(window.fbq)fbq('track','Lead',{content_name:f.servicio.value})}catch(x){}
-  location.href=(PANEL[f.servicio.value]||PANEL.catalogo)+'?'+q2.toString();
+  var ir=function(){location.href=(PANEL[f.servicio.value]||PANEL.catalogo)+'?'+q2.toString()};
+  try{if(window.fbq){fbq('track','Lead',{content_name:f.servicio.value});setTimeout(ir,400);return}}catch(x){}
+  ir();
  });
 }
 })();
