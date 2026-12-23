@@ -6,7 +6,7 @@ var d=document;
 var PAY={
  // 'inicio-m':'', 'inicio-y':'', 'negocio-m':'', 'negocio-y':'', 'pro-m':'', 'pro-y':''
 };
-var WA='573127921501';
+var WA='573236803369';
 // Registro real de cada servicio (abre «Crear cuenta» con los datos ya llenos)
 var PANEL={catalogo:'https://3v4n5.github.io/catalogo-saas/panel.html',menu:'https://3v4n5.github.io/menu-saas/panel.html',agenda:'https://3v4n5.github.io/agenda-saas/panel.html',talleres:'https://3v4n5.github.io/talleres-saas/panel.html'};
 var fmt=function(n){return '$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')};

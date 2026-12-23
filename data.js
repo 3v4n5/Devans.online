@@ -31,7 +31,7 @@ export const socials = [
         },
         {
 
-                link: 'https://api.whatsapp.com/send?phone=573127921501&text=hola,%20Dev@ns%20me%20puedes%20ayudar%20con%20mi%20proyecto%20Gracias!?',
+                link: 'https://api.whatsapp.com/send?phone=573236803369&text=hola,%20Dev@ns%20me%20puedes%20ayudar%20con%20mi%20proyecto%20Gracias!?',
                 text: 'Dev@ns',
                 icon: <SiWhatsapp />
 
